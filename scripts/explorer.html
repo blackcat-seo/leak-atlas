@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>leak-atlas - l'atlas vérifié du leak Google | BlackCatSEO</title>
+<meta name="description" content="69 attributs du leak GoogleApi.ContentWarehouse.V1 vérifiés un par un : ce que dit la doc, ce qu'on en lit, ce qu'on en fait en SEO. Par BlackCatSEO, Montréal.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="leak-atlas - le leak Google, vérifié attribut par attribut">
+<meta property="og:description" content="69 attributs vérifiés dans la doc v0.4.0. Zéro valeur inventée. Ce que dit la doc, ce qu'on en lit, ce qu'on en fait.">
+<meta property="og:image" content="https://blackcat-seo.github.io/leak-atlas/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://blackcat-seo.github.io/leak-atlas/">
+<style>
+:root{
+  --bg:#0b0b0c;--panel:#131316;--panel2:#1a1a1f;--line:#26262d;--txt:#e7e7ea;--mute:#9a9aa5;
+  --eye:#f5c518;--ok:#3ddc84;--warn:#f5c518;--bad:#ff5c5c;--link:#8ab4ff;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--txt);font:16px/1.55 var(--sans)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line);padding:36px 0 26px}
+.hero{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+pre.cat{margin:0;font:15px/1.25 var(--mono);color:var(--txt)}
+pre.cat b{color:var(--eye);font-weight:700}
+h1{margin:0;font:700 clamp(28px,5vw,44px)/1.1 var(--mono);letter-spacing:-.02em}
+h1 span{color:var(--eye)}
+.sub{color:var(--mute);margin:8px 0 0;max-width:620px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.stat{font:13px var(--mono);border:1px solid var(--line);background:var(--panel);padding:6px 10px;border-radius:6px;color:var(--mute)}
+.stat b{color:var(--txt)}
+.bar{position:sticky;top:0;z-index:5;background:rgba(11,11,12,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:14px 0}
+.search{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:0 12px}
+.search span{font:15px var(--mono);color:var(--eye)}
+.search input{flex:1;background:none;border:0;color:var(--txt);font:16px var(--mono);padding:12px 0;outline:none;min-width:0}
+.search kbd{font:12px var(--mono);color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{font:13px var(--mono);background:var(--panel);border:1px solid var(--line);color:var(--mute);padding:5px 10px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--eye);color:var(--eye);background:#1d1a0c}
+.chip i{font-style:normal;opacity:.7;margin-left:4px}
+main{padding:6px 0 60px}
+.count{font:13px var(--mono);color:var(--mute);margin:0 0 14px}
+.grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 18px 14px;scroll-margin-top:90px}
+.card:target,.card.hl{border-color:var(--eye);box-shadow:0 0 0 1px var(--eye) inset}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.name{font:700 19px var(--mono);word-break:break-all}
+.name .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:2px}
+.meta{font:12.5px var(--mono);color:var(--mute);margin-top:4px}
+.meta a{color:var(--mute);border-bottom:1px dotted var(--mute)}
+.fam{font:12px var(--mono);color:var(--eye);border:1px solid #3a3210;padding:2px 8px;border-radius:999px;white-space:nowrap}
+blockquote{margin:12px 0;padding:10px 12px;background:var(--panel2);border-left:3px solid var(--line);font:13.5px/1.5 var(--mono);color:#cfcfd6;border-radius:0 6px 6px 0}
+.row{margin:8px 0}
+.row b{font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mute);display:block;margin-bottom:2px}
+.row.act b{color:var(--ok)}
+.proof{font-size:14px;margin-top:8px}
+.tools{display:flex;gap:8px;margin-top:12px}
+.tools button{font:12px var(--mono);background:none;border:1px solid var(--line);color:var(--mute);padding:4px 9px;border-radius:6px;cursor:pointer}
+.tools button:hover{color:var(--txt);border-color:var(--mute)}
+.myths{margin-top:34px}
+.myths h2{font:700 20px var(--mono);margin:0 0 12px}
+.myth{display:grid;grid-template-columns:220px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.myth code{font:14px var(--mono);color:var(--bad);text-decoration:line-through}
+.empty{color:var(--mute);font-family:var(--mono);padding:30px 0}
+.note{margin-top:34px;padding:16px;border:1px dashed var(--line);border-radius:10px;color:var(--mute);font-size:14px}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mute);font-size:14px}
+footer pre{font:13px var(--mono);margin:0 0 10px;color:var(--txt)}
+footer pre b{color:var(--eye)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--eye);color:#000;font:13px var(--mono);padding:8px 14px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media (max-width:640px){
+  .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{white-space:nowrap;flex:0 0 auto}
+  .card{scroll-margin-top:12px}
+  .myth{grid-template-columns:1fr;gap:4px}
+  pre.cat{font-size:13px}
+  .search kbd{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="hero">
+<pre class="cat" aria-hidden="true">  /\_/\
+ ( <b>o</b>.<b>o</b> )
+  &gt; ^ &lt;</pre>
+      <div>
+        <h1>leak<span>-</span>atlas</h1>
+        <p class="sub">Le leak <code>GoogleApi.ContentWarehouse.V1</code>, vérifié attribut par attribut. Ce que dit la doc, ce qu'on en lit, ce qu'on en fait. Zéro valeur inventée.</p>
+      </div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <label class="search"><span>$ grep</span><input id="q" type="search" placeholder="sandbox, clics, ancres, siteAuthority..." autocomplete="off" aria-label="Rechercher un attribut"><kbd>/</kbd></label>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="chips" id="fams" role="group" aria-label="Familles"></div>
+  <div class="chips" id="usage" role="group" aria-label="Niveau de preuve" style="margin-bottom:16px"></div>
+  <p class="count" id="count"></p>
+  <div class="grid" id="list"></div>
+
+  <section class="myths" id="mythes">
+    <h2>$ grep -c bounceRate leak # 0</h2>
+    <p class="sub" style="margin-bottom:10px">Noms souvent cités comme « issus du leak » et introuvables dans la doc v0.4.0.</p>
+    <div id="mythlist"></div>
+  </section>
+
+  <div class="note">
+    <b style="color:var(--txt)">Limites.</b> Exister dans la doc ne veut pas dire peser dans le classement : aucun poids n'y figure.
+    La doc date de 2024. Google a confirmé l'authenticité des documents tout en appelant à la prudence dans leur interprétation.
+    La ligne « Lecture » est une interprétation de praticien, pas une preuve.
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+<pre>  /\_/\
+ ( <b>-</b>.<b>-</b> )  ce que Google ne dit pas, le chat l'a lu.</pre>
+    Maintenu par <a href="https://blackcatseo.ca/">BlackCatSEO</a>, agence SEO / GEO à Montréal ·
+    <a href="https://github.com/blackcat-seo/leak-atlas">Code et données sur GitHub</a> ·
+    <a href="https://github.com/blackcat-seo/leak-atlas/blob/main/CHECKLIST.md">Checklist d'audit</a> ·
+    Licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>
+  </div>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const $ = s => document.querySelector(s);
+const el = (tag, attrs = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'class') n.className = v; else if (k === 'text') n.textContent = v; else n.setAttribute(k, v);
+  }
+  kids.flat().forEach(k => k && n.append(k));
+  return n;
+};
+const state = { q: '', fam: null, usage: null };
+const A = DATA.attributs;
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); setTimeout(()=>t.classList.remove('on'),1400); }
+function copy(txt,msg){ (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast(msg)).catch(()=>prompt('Copier :',txt)); }
+
+function chips(){
+  const nExp = A.filter(a=>a.usage==='explicite').length;
+  $('#stats').append(
+    el('span',{class:'stat'},el('b',{text:String(A.length)}),' attributs'),
+    el('span',{class:'stat'},el('b',{text:String(Object.keys(DATA.familles).length)}),' familles'),
+    el('span',{class:'stat'},el('b',{text:String(nExp)}),' à usage décrit'),
+    el('span',{class:'stat'},'vérifié contre ',el('a',{href:DATA.meta.base_url.replace(/GoogleApi.*$/,'api-reference.html')},'la doc v'+DATA.meta.version))
+  );
+  const f=$('#fams');
+  const all=el('button',{class:'chip','aria-pressed':'true',type:'button'},'tout',el('i',{text:String(A.length)}));
+  all.onclick=()=>{state.fam=null;render();};
+  f.append(all);
+  for(const [k,label] of Object.entries(DATA.familles)){
+    const b=el('button',{class:'chip','aria-pressed':'false','data-k':k,type:'button'},label,el('i',{text:String(A.filter(a=>a.famille===k).length)}));
+    b.onclick=()=>{state.fam=state.fam===k?null:k;render();};
+    f.append(b);
+  }
+  const u=$('#usage');
+  [['explicite','● usage décrit dans la doc','var(--ok)'],['nomme','● champ nommé seulement','var(--warn)']].forEach(([k,l,c])=>{
+    const d=el('span',{text:'● '}); d.style.color=c;
+    const b=el('button',{class:'chip','aria-pressed':'false','data-u':k,type:'button'},d,l.slice(2));
+    b.onclick=()=>{state.usage=state.usage===k?null:k;render();};
+    u.append(b);
+  });
+}
+
+function card(a){
+  const color = a.usage==='explicite' ? 'var(--ok)' : 'var(--warn)';
+  const dot = el('span',{class:'dot',title:a.usage==='explicite'?'usage décrit dans la doc':'champ nommé, usage non décrit'}); dot.style.background=color;
+  const c = el('article',{class:'card',id:a.id},
+    el('div',{class:'top'},
+      el('div',{},
+        el('div',{class:'name'},dot,a.attribut),
+        el('div',{class:'meta'},el('a',{href:a.url,target:'_blank',rel:'noopener'},a.module),' · ',a.type)
+      ),
+      el('span',{class:'fam',text:a.famille_label})
+    ),
+    el('blockquote',{text:a.doc}),
+    el('div',{class:'row'},el('b',{text:'Lecture BlackCat'}),a.lecture),
+    el('div',{class:'row act'},el('b',{text:'En mandat'}),a.action)
+  );
+  if(a.preuves&&a.preuves.length){
+    const p=el('div',{class:'proof'},'Preuve externe : ');
+    a.preuves.forEach((x,i)=>{ if(i) p.append(' · '); p.append(el('a',{href:x.url,target:'_blank',rel:'noopener'},x.label)); });
+    c.append(p);
+  }
+  const lk=el('button',{type:'button'},'# lien');
+  lk.onclick=()=>copy(location.href.split('#')[0]+'#'+a.id,'Lien copié');
+  const ct=el('button',{type:'button'},'citer');
+  ct.onclick=()=>copy(`${a.attribut} (${a.module}) - leak-atlas, BlackCatSEO : ${location.href.split('#')[0]}#${a.id}`,'Citation copiée');
+  c.append(el('div',{class:'tools'},lk,ct));
+  return c;
+}
+
+function render(){
+  document.querySelectorAll('#fams .chip').forEach(b=>b.setAttribute('aria-pressed', String((b.dataset.k||null)===state.fam)));
+  document.querySelectorAll('#usage .chip').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.u===state.usage)));
+  const q = norm(state.q.trim());
+  const rows = A.filter(a=>(!state.fam||a.famille===state.fam)&&(!state.usage||a.usage===state.usage)&&(!q||norm([a.id,a.module,a.doc,a.lecture,a.action,a.famille_label].join(' ')).includes(q)));
+  const list=$('#list'); list.replaceChildren(...rows.map(card));
+  if(!rows.length) list.append(el('div',{class:'empty',text:`$ grep "${state.q}" -> 0 résultat. Peut-être un mythe ? Voir plus bas.`}));
+  $('#count').textContent = `${rows.length} / ${A.length} attributs`;
+}
+
+function myths(){
+  $('#mythlist').append(...DATA.mythes.map(m=>el('div',{class:'myth'},el('code',{text:m.nom}),el('div',{text:m.verdict}))));
+}
+
+$('#q').addEventListener('input',e=>{state.q=e.target.value;render();});
+document.addEventListener('keydown',e=>{ if(e.key==='/'&&document.activeElement!==$('#q')){e.preventDefault();$('#q').focus();} });
+chips(); myths(); render();
+if(location.hash){ const t=document.getElementById(decodeURIComponent(location.hash.slice(1))); if(t){t.classList.add('hl'); t.scrollIntoView({block:'start'});} }
+</script>
+</body>
+</html>
