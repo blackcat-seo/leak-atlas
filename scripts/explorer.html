@@ -56,6 +56,7 @@ blockquote{margin:12px 0;padding:10px 12px;background:var(--panel2);border-left:
 .row{margin:8px 0}
 .row b{font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mute);display:block;margin-bottom:2px}
 .row.act b{color:var(--ok)}
+.row.mes b{color:var(--link)}
 .proof{font-size:14px;margin-top:8px}
 .tools{display:flex;gap:8px;margin-top:12px}
 .tools button{font:12px var(--mono);background:none;border:1px solid var(--line);color:var(--mute);padding:4px 9px;border-radius:6px;cursor:pointer}
@@ -91,10 +92,11 @@ footer pre b{color:var(--eye)}
   &gt; ^ &lt;</pre>
       <div>
         <h1>leak<span>-</span>atlas</h1>
-        <p class="sub">Le leak <code>GoogleApi.ContentWarehouse.V1</code>, vérifié attribut par attribut. Ce que dit la doc, ce qu'on en lit, ce qu'on en fait. Zéro valeur inventée.</p>
+        <p class="sub" id="tagline"></p>
       </div>
     </div>
     <div class="stats" id="stats"></div>
+    <div style="margin-top:14px"><button class="chip" id="lang" type="button" aria-label="Language / Langue"></button></div>
   </div>
 </header>
 
@@ -112,14 +114,12 @@ footer pre b{color:var(--eye)}
 
   <section class="myths" id="mythes">
     <h2>$ grep -c bounceRate leak # 0</h2>
-    <p class="sub" style="margin-bottom:10px">Noms souvent cités comme « issus du leak » et introuvables dans la doc v0.4.0.</p>
+    <p class="sub" style="margin-bottom:10px" id="mythsub"></p>
     <div id="mythlist"></div>
   </section>
 
   <div class="note">
-    <b style="color:var(--txt)">Limites.</b> Exister dans la doc ne veut pas dire peser dans le classement : aucun poids n'y figure.
-    La doc date de 2024. Google a confirmé l'authenticité des documents tout en appelant à la prudence dans leur interprétation.
-    La ligne « Lecture » est une interprétation de praticien, pas une preuve.
+<span id="limits"></span>
   </div>
 </main>
 
@@ -146,6 +146,28 @@ const el = (tag, attrs = {}, ...kids) => {
   kids.flat().forEach(k => k && n.append(k));
   return n;
 };
+const I18N = {
+  fr: { tagline: "Le leak <code>GoogleApi.ContentWarehouse.V1</code>, vérifié attribut par attribut. Ce que dit la doc, ce qu'on en lit, ce qu'on en fait. Zéro valeur inventée.",
+        attrs:' attributs', fams:' familles', expl:' à usage décrit', checked:'vérifié contre ', doc:'la doc v', all:'tout',
+        u1:'usage décrit dans la doc', u2:'champ nommé seulement', lecture:'Lecture BlackCat', action:'En mandat', mesure:'Mesurer',
+        proof:'Preuve externe : ', link:'# lien', cite:'citer', copied:'Lien copié', citeok:'Citation copiée',
+        ph:'sandbox, clics, ancres, siteAuthority...', none:'-> 0 résultat. Peut-être un mythe ? Voir plus bas.',
+        mythsub:'Noms souvent cités comme « issus du leak » et introuvables dans la doc v0.4.0.',
+        limits:"<b style='color:var(--txt)'>Limites.</b> Exister dans la doc ne veut pas dire peser dans le classement : aucun poids n'y figure. La doc date de 2024. Google a confirmé l'authenticité des documents tout en appelant à la prudence dans leur interprétation. La ligne « Lecture » est une interprétation de praticien, pas une preuve. « Mesurer » donne le signal public le plus proche : une approximation.",
+        switch:'EN', of:' / ' },
+  en: { tagline: "The <code>GoogleApi.ContentWarehouse.V1</code> leak, verified attribute by attribute. What the doc says, how we read it, what we do with it. Zero invented values.",
+        attrs:' attributes', fams:' families', expl:' with described usage', checked:'checked against ', doc:'the v', all:'all',
+        u1:'usage described in the doc', u2:'field named only', lecture:'BlackCat reading', action:'In practice', mesure:'Measure',
+        proof:'External evidence: ', link:'# link', cite:'cite', copied:'Link copied', citeok:'Citation copied',
+        ph:'sandbox, clicks, anchors, siteAuthority...', none:'-> 0 results. Maybe a myth? See below.',
+        mythsub:'Names often cited as "from the leak" that cannot be found in the v0.4.0 docs.',
+        limits:"<b style='color:var(--txt)'>Limits.</b> Being in the doc does not mean weighing in ranking: no weights are documented. The doc dates from 2024. Google confirmed the documents are authentic while urging caution in interpreting them. 'Reading' is a practitioner's interpretation, not proof. 'Measure' gives the closest public signal: an approximation.",
+        switch:'FR', of:' / ' }
+};
+let LANG = (new URLSearchParams(location.search).get('lang') === 'en') ? 'en' : 'fr';
+try { if (!new URLSearchParams(location.search).get('lang') && localStorage.getItem('la_lang') === 'en') LANG = 'en'; } catch(e) {}
+const L = k => I18N[LANG][k];
+const S = () => LANG === 'en' ? '_en' : '';
 const state = { q: '', fam: null, usage: null };
 const A = DATA.attributs;
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -154,24 +176,25 @@ function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on
 function copy(txt,msg){ (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast(msg)).catch(()=>prompt('Copier :',txt)); }
 
 function chips(){
+  $('#stats').replaceChildren(); $('#fams').replaceChildren(); $('#usage').replaceChildren();
   const nExp = A.filter(a=>a.usage==='explicite').length;
   $('#stats').append(
-    el('span',{class:'stat'},el('b',{text:String(A.length)}),' attributs'),
-    el('span',{class:'stat'},el('b',{text:String(Object.keys(DATA.familles).length)}),' familles'),
-    el('span',{class:'stat'},el('b',{text:String(nExp)}),' à usage décrit'),
-    el('span',{class:'stat'},'vérifié contre ',el('a',{href:DATA.meta.base_url.replace(/GoogleApi.*$/,'api-reference.html')},'la doc v'+DATA.meta.version))
+    el('span',{class:'stat'},el('b',{text:String(A.length)}),L('attrs')),
+    el('span',{class:'stat'},el('b',{text:String(Object.keys(DATA.familles).length)}),L('fams')),
+    el('span',{class:'stat'},el('b',{text:String(nExp)}),L('expl')),
+    el('span',{class:'stat'},L('checked'),el('a',{href:DATA.meta.base_url.replace(/GoogleApi.*$/,'api-reference.html')},L('doc')+DATA.meta.version+(LANG==='en'?' docs':'')))
   );
   const f=$('#fams');
-  const all=el('button',{class:'chip','aria-pressed':'true',type:'button'},'tout',el('i',{text:String(A.length)}));
+  const all=el('button',{class:'chip','aria-pressed':'true',type:'button'},L('all'),el('i',{text:String(A.length)}));
   all.onclick=()=>{state.fam=null;render();};
   f.append(all);
-  for(const [k,label] of Object.entries(DATA.familles)){
+  for(const [k,label] of Object.entries(LANG==='en'?DATA.familles_en:DATA.familles)){
     const b=el('button',{class:'chip','aria-pressed':'false','data-k':k,type:'button'},label,el('i',{text:String(A.filter(a=>a.famille===k).length)}));
     b.onclick=()=>{state.fam=state.fam===k?null:k;render();};
     f.append(b);
   }
   const u=$('#usage');
-  [['explicite','● usage décrit dans la doc','var(--ok)'],['nomme','● champ nommé seulement','var(--warn)']].forEach(([k,l,c])=>{
+  [['explicite','● '+L('u1'),'var(--ok)'],['nomme','● '+L('u2'),'var(--warn)']].forEach(([k,l,c])=>{
     const d=el('span',{text:'● '}); d.style.color=c;
     const b=el('button',{class:'chip','aria-pressed':'false','data-u':k,type:'button'},d,l.slice(2));
     b.onclick=()=>{state.usage=state.usage===k?null:k;render();};
@@ -188,21 +211,22 @@ function card(a){
         el('div',{class:'name'},dot,a.attribut),
         el('div',{class:'meta'},el('a',{href:a.url,target:'_blank',rel:'noopener'},a.module),' · ',a.type)
       ),
-      el('span',{class:'fam',text:a.famille_label})
+      el('span',{class:'fam',text:LANG==='en'?a.famille_label_en:a.famille_label})
     ),
     el('blockquote',{text:a.doc}),
-    el('div',{class:'row'},el('b',{text:'Lecture BlackCat'}),a.lecture),
-    el('div',{class:'row act'},el('b',{text:'En mandat'}),a.action)
+    el('div',{class:'row'},el('b',{text:L('lecture')}),a['lecture'+S()]),
+    el('div',{class:'row act'},el('b',{text:L('action')}),a['action'+S()]),
+    el('div',{class:'row mes'},el('b',{text:L('mesure')}),a['mesure'+S()])
   );
   if(a.preuves&&a.preuves.length){
-    const p=el('div',{class:'proof'},'Preuve externe : ');
+    const p=el('div',{class:'proof'},L('proof'));
     a.preuves.forEach((x,i)=>{ if(i) p.append(' · '); p.append(el('a',{href:x.url,target:'_blank',rel:'noopener'},x.label)); });
     c.append(p);
   }
-  const lk=el('button',{type:'button'},'# lien');
-  lk.onclick=()=>copy(location.href.split('#')[0]+'#'+a.id,'Lien copié');
-  const ct=el('button',{type:'button'},'citer');
-  ct.onclick=()=>copy(`${a.attribut} (${a.module}) - leak-atlas, BlackCatSEO : ${location.href.split('#')[0]}#${a.id}`,'Citation copiée');
+  const lk=el('button',{type:'button'},L('link'));
+  lk.onclick=()=>copy(location.href.split('#')[0]+'#'+a.id,L('copied'));
+  const ct=el('button',{type:'button'},L('cite'));
+  ct.onclick=()=>copy(`${a.attribut} (${a.module}) - leak-atlas, BlackCatSEO: ${location.href.split('#')[0]}#${a.id}`,L('citeok'));
   c.append(el('div',{class:'tools'},lk,ct));
   return c;
 }
@@ -211,19 +235,28 @@ function render(){
   document.querySelectorAll('#fams .chip').forEach(b=>b.setAttribute('aria-pressed', String((b.dataset.k||null)===state.fam)));
   document.querySelectorAll('#usage .chip').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.u===state.usage)));
   const q = norm(state.q.trim());
-  const rows = A.filter(a=>(!state.fam||a.famille===state.fam)&&(!state.usage||a.usage===state.usage)&&(!q||norm([a.id,a.module,a.doc,a.lecture,a.action,a.famille_label].join(' ')).includes(q)));
+  const rows = A.filter(a=>(!state.fam||a.famille===state.fam)&&(!state.usage||a.usage===state.usage)&&(!q||norm([a.id,a.module,a.doc,a.lecture,a.action,a.mesure,a.lecture_en,a.action_en,a.mesure_en,a.famille_label,a.famille_label_en].join(' ')).includes(q)));
   const list=$('#list'); list.replaceChildren(...rows.map(card));
-  if(!rows.length) list.append(el('div',{class:'empty',text:`$ grep "${state.q}" -> 0 résultat. Peut-être un mythe ? Voir plus bas.`}));
-  $('#count').textContent = `${rows.length} / ${A.length} attributs`;
+  if(!rows.length) list.append(el('div',{class:'empty',text:`$ grep "${state.q}" `+L('none')}));
+  $('#count').textContent = `${rows.length} / ${A.length}`+L('attrs');
 }
 
 function myths(){
-  $('#mythlist').append(...DATA.mythes.map(m=>el('div',{class:'myth'},el('code',{text:m.nom}),el('div',{text:m.verdict}))));
+  $('#mythlist').replaceChildren(...DATA.mythes.map(m=>el('div',{class:'myth'},el('code',{text:m.nom}),el('div',{text:LANG==='en'?m.verdict_en:m.verdict}))));
 }
 
 $('#q').addEventListener('input',e=>{state.q=e.target.value;render();});
 document.addEventListener('keydown',e=>{ if(e.key==='/'&&document.activeElement!==$('#q')){e.preventDefault();$('#q').focus();} });
-chips(); myths(); render();
+function texts(){
+  document.documentElement.lang = LANG;
+  $('#tagline').innerHTML = L('tagline'); $('#mythsub').textContent = L('mythsub'); $('#limits').innerHTML = L('limits');
+  $('#q').placeholder = L('ph'); $('#lang').textContent = (LANG==='en'?'🇫🇷 ':'🇬🇧 ')+L('switch');
+}
+function setLang(l){ LANG=l; try{localStorage.setItem('la_lang',l)}catch(e){}
+  const u=new URL(location.href); if(l==='en')u.searchParams.set('lang','en'); else u.searchParams.delete('lang'); history.replaceState(null,'',u);
+  texts(); chips(); myths(); render(); }
+$('#lang').onclick=()=>setLang(LANG==='en'?'fr':'en');
+texts(); chips(); myths(); render();
 if(location.hash){ const t=document.getElementById(decodeURIComponent(location.hash.slice(1))); if(t){t.classList.add('hl'); t.scrollIntoView({block:'start'});} }
 </script>
 </body>
