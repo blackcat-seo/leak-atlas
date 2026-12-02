@@ -2,9 +2,11 @@
 
 > Fichier généré par `scripts/atlas.py build` depuis [`atlas/atlas.yaml`](atlas/atlas.yaml). Ne pas éditer à la main.
 
+[English version](ATLAS.en.md)
+
 `69` attributs, `11` familles. Vérifié contre la doc v0.4.0 le 2026-12-01.
 
-Légende : 🟢 usage décrit dans la doc - 🟡 champ nommé, usage non décrit. La ligne **Lecture BlackCat** est une interprétation, pas une preuve.
+Légende : 🟢 usage décrit dans la doc - 🟡 champ nommé, usage non décrit. La ligne **Lecture BlackCat** est une interprétation, pas une preuve. **Mesurer** donne le signal public le plus proche : c'est une approximation.
 
 ## Familles
 
@@ -34,6 +36,8 @@ Module : [`CompressedQualitySignals`](https://google-api-content-warehouse.hexdo
 
 **En mandat** - Arrêter de vendre ou d'acheter des liens sur la base d'un DA tiers seul. Juger un média sur ce qui alimente vraisemblablement un score de site : trafic réel, ancienneté, liens qu'il reçoit lui-même, cohérence thématique.
 
+**Mesurer** - Aucun équivalent public. Indices : nombre de domaines référents (rapport Liens de la Search Console), recherches de marque, ancienneté du domaine.
+
 **Preuve externe** - [Wikipédia - 2024 Google Search documentation leak](https://en.wikipedia.org/wiki/2024_Google_Search_documentation_leak)
 
 ### 🟢 `authorityPromotion`
@@ -46,6 +50,8 @@ Module : [`CompressedQualitySignals`](https://google-api-content-warehouse.hexdo
 
 **En mandat** - Ne rien promettre dessus. Le travailler indirectement via les signaux d'autorité documentés.
 
+**Mesurer** - Aucun équivalent public.
+
 ### 🟢 `unauthoritativeScore`
 
 Module : [`CompressedQualitySignals`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.CompressedQualitySignals.html) - type `integer`
@@ -55,6 +61,8 @@ Module : [`CompressedQualitySignals`](https://google-api-content-warehouse.hexdo
 **Lecture BlackCat** - Le pendant négatif : Google ne mesure pas seulement l'autorité, il mesure aussi son absence. C'est un signal au niveau de la page.
 
 **En mandat** - Sur les pages YMYL ou d'expertise : auteur identifié, sources citées, données datées, mentions vérifiables. Une page « orpheline d'expertise » est une cible.
+
+**Mesurer** - Audit manuel des pages clés : auteur, sources, date, mentions vérifiables présentes ou non.
 
 ### 🟢 `homepagePagerankNs`
 
@@ -66,6 +74,8 @@ Module : [`PerDocData`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/Go
 
 **En mandat** - Envoyer une part des liens acquis vers la home, pas seulement vers les pages profondes. Vérifier que la home relaie bien vers les pages stratégiques.
 
+**Mesurer** - Rapport Liens de la Search Console : part des liens externes qui pointent vers la page d'accueil.
+
 ### 🟢 `smallPersonalSite`
 
 Module : [`QualityNsrNsrData`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.QualityNsrNsrData.html) - type `number`
@@ -76,6 +86,8 @@ Module : [`QualityNsrNsrData`](https://google-api-content-warehouse.hexdocs.pm/0
 
 **En mandat** - Pour les consultants et indépendants : assumer la voix personnelle, signer, montrer la personne.
 
+**Mesurer** - Aucun équivalent public.
+
 ### 🟢 `isElectionAuthority`
 
 Module : [`QualityNsrNsrData`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.QualityNsrNsrData.html) - type `boolean`
@@ -85,6 +97,8 @@ Module : [`QualityNsrNsrData`](https://google-api-content-warehouse.hexdocs.pm/0
 **Lecture BlackCat** - Preuve que Google tient des listes blanches thématiques au niveau du site. La logique « whitelist par sujet sensible » ne se limite probablement pas aux élections ; c'est une hypothèse.
 
 **En mandat** - Sur les sujets sensibles, se faire citer par les sources institutionnelles plutôt que de les concurrencer.
+
+**Mesurer** - Aucun équivalent public.
 
 <a id="liens"></a>
 
@@ -100,6 +114,8 @@ Module : [`AnchorsAnchor`](https://google-api-content-warehouse.hexdocs.pm/0.4.0
 
 **En mandat** - Un lien se juge à la page source et à sa place dans la page, pas au domaine seul.
 
+**Mesurer** - Aucun équivalent public. Vérifier à la main la page source : indexée, maillée, lien dans le corps du texte.
+
 ### 🟢 `isLocal`
 
 Module : [`AnchorsAnchor`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.AnchorsAnchor.html) - type `boolean`
@@ -109,6 +125,8 @@ Module : [`AnchorsAnchor`](https://google-api-content-warehouse.hexdocs.pm/0.4.0
 **Lecture BlackCat** - Lien interne et lien externe sont marqués différemment dès l'ancre.
 
 **En mandat** - Traiter le maillage interne comme un levier à part entière, avec ses propres règles d'ancres.
+
+**Mesurer** - Crawler : liens internes entrants par page et texte d'ancrage interne.
 
 ### 🟢 `sourceType`
 
@@ -120,6 +138,8 @@ Module : [`AnchorsAnchor`](https://google-api-content-warehouse.hexdocs.pm/0.4.0
 
 **En mandat** - Avant de placer un article : vérifier que la page cible du média est indexée, maillée et reçoit du trafic. Un article enterré en page 40 d'un blogue ne vaut presque rien.
 
+**Mesurer** - Requête site: sur l'URL source ; présence de la page dans le maillage du média (accueil, catégorie).
+
 ### 🟢 `nsr`
 
 Module : [`AnchorsAnchorSource`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.AnchorsAnchorSource.html) - type `integer`
@@ -129,6 +149,8 @@ Module : [`AnchorsAnchorSource`](https://google-api-content-warehouse.hexdocs.pm
 **Lecture BlackCat** - Le score de qualité du site source (NSR) voyage avec le lien.
 
 **En mandat** - Choisir les médias sur leur qualité éditoriale réelle, pas sur leur prix ni leur DA.
+
+**Mesurer** - Aucun équivalent public. Indices : trafic estimé du média, signature des articles, fréquence de publication.
 
 ### 🟡 `spamrank`
 
@@ -140,6 +162,8 @@ Module : [`AnchorsAnchorSource`](https://google-api-content-warehouse.hexdocs.pm
 
 **En mandat** - Auditer les profils de liens entrants des médias avant d'y publier.
 
+**Mesurer** - Outil de backlinks tiers : profil de liens entrants du média (ancres, domaines).
+
 ### 🟢 `outsites`
 
 Module : [`AnchorsAnchorSource`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.AnchorsAnchorSource.html) - type `integer`
@@ -149,6 +173,8 @@ Module : [`AnchorsAnchorSource`](https://google-api-content-warehouse.hexdocs.pm
 **Lecture BlackCat** - Google compte vers combien de sites une page source pointe. La ferme d'articles sponsorisés à 40 liens sortants est mesurable.
 
 **En mandat** - Éviter les pages « roundup » qui lient 30 marques. Préférer un article où le client est le sujet.
+
+**Mesurer** - Compter les liens externes sortants de la page source.
 
 ### 🟢 `localCountryCodes`
 
@@ -160,6 +186,8 @@ Module : [`AnchorsAnchorSource`](https://google-api-content-warehouse.hexdocs.pm
 
 **En mandat** - Prioriser les médias du marché ciblé. Pour le Québec : médias québécois et canadiens d'abord.
 
+**Mesurer** - Rapport Liens de la Search Console : pays des domaines référents.
+
 ### 🟢 `anchorMismatchDemotion`
 
 Module : [`CompressedQualitySignals`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.CompressedQualitySignals.html) - type `integer`
@@ -169,6 +197,8 @@ Module : [`CompressedQualitySignals`](https://google-api-content-warehouse.hexdo
 **Lecture BlackCat** - Une démotion existe quand les ancres ne correspondent pas à la page cible. L'ancre exacte forcée vers une page qui ne parle pas du sujet est sanctionnable.
 
 **En mandat** - Ancres descriptives et variées, toujours cohérentes avec le contenu réel de la page cible.
+
+**Mesurer** - Rapport Liens de la Search Console : textes d'ancrage les plus fréquents, comparés au sujet des pages ciblées.
 
 ### 🟢 `phraseAnchorSpamDays`
 
@@ -180,6 +210,8 @@ Module : [`IndexingDocjoinerAnchorPhraseSpamInfo`](https://google-api-content-wa
 
 **En mandat** - Étaler les campagnes de liens dans le temps. Jamais 20 ancres identiques en une semaine.
 
+**Mesurer** - Historique des campagnes de liens : dates de mise en ligne et ancres utilisées.
+
 ### 🟢 `phraseAnchorSpamPenalty`
 
 Module : [`IndexingDocjoinerAnchorPhraseSpamInfo`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.IndexingDocjoinerAnchorPhraseSpamInfo.html) - type `number`
@@ -190,6 +222,8 @@ Module : [`IndexingDocjoinerAnchorPhraseSpamInfo`](https://google-api-content-wa
 
 **En mandat** - Surveiller les attaques de negative SEO par ancres et documenter les dates de pic.
 
+**Mesurer** - Rapport Liens de la Search Console : apparition soudaine de domaines référents avec la même ancre.
+
 ### 🟢 `numOffdomainAnchors`
 
 Module : [`QualityNsrPQData`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.QualityNsrPQData.html) - type `number`
@@ -199,6 +233,8 @@ Module : [`QualityNsrPQData`](https://google-api-content-warehouse.hexdocs.pm/0.
 **Lecture BlackCat** - Le volume de liens externes vers une page entre dans le pipeline de qualité NSR, pas seulement dans le PageRank.
 
 **En mandat** - Faire recevoir des liens externes aux pages de service, pas uniquement à la home.
+
+**Mesurer** - Rapport Liens de la Search Console : pages les plus liées en externe.
 
 <a id="clics"></a>
 
@@ -214,6 +250,8 @@ Module : [`QualityNavboostCrapsCrapsData`](https://google-api-content-warehouse.
 
 **En mandat** - Optimiser le couple title + meta pour l'intention, puis tenir la promesse dès l'écran d'arrivée.
 
+**Mesurer** - Search Console : CTR par requête et par page.
+
 **Preuve externe** - [DOJ - notes d'appel avec Pandu Nayak (PXR0357, 2025) : NavBoost, 13 mois de données, découpage par lieu et appareil](https://www.justice.gov/atr/media/1398866/dl)
 
 ### 🟡 `badClicks`
@@ -226,6 +264,8 @@ Module : [`QualityNavboostCrapsCrapsData`](https://google-api-content-warehouse.
 
 **En mandat** - Traquer les pages au CTR correct mais à la conversion nulle : promesse de SERP non tenue.
 
+**Mesurer** - Search Console (CTR) croisée avec les conversions ou le taux d'engagement dans l'outil d'analytique.
+
 ### 🟢 `lastLongestClicks`
 
 Module : [`QualityNavboostCrapsCrapsData`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.QualityNavboostCrapsCrapsData.html) - type `float`
@@ -235,6 +275,8 @@ Module : [`QualityNavboostCrapsCrapsData`](https://google-api-content-warehouse.
 **Lecture BlackCat** - Le signal le plus important de la famille : être le dernier clic, celui après lequel l'utilisateur arrête de chercher. C'est la définition opérationnelle de « répondre à la requête ».
 
 **En mandat** - Une page doit clore la recherche : réponse, preuve, prix, prochaine étape. Pas de cliffhanger.
+
+**Mesurer** - Aucun équivalent public direct. Test manuel : après lecture, faut-il revenir à Google ? Si oui, ce qui manque est la prochaine section.
 
 **Preuve externe** - [DOJ - notes d'appel avec Pandu Nayak (PXR0357, 2025) : NavBoost, 13 mois de données, découpage par lieu et appareil](https://www.justice.gov/atr/media/1398866/dl)
 
@@ -248,6 +290,8 @@ Module : [`QualityNavboostCrapsCrapsData`](https://google-api-content-warehouse.
 
 **En mandat** - Le CTR par requête dans la Search Console est l'approximation publique la plus proche. L'exploiter.
 
+**Mesurer** - Search Console : impressions et CTR par requête.
+
 ### 🟢 `voterTokenCount`
 
 Module : [`QualityNavboostCrapsCrapsData`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.QualityNavboostCrapsCrapsData.html) - type `integer`
@@ -257,6 +301,8 @@ Module : [`QualityNavboostCrapsCrapsData`](https://google-api-content-warehouse.
 **Lecture BlackCat** - Google compte les utilisateurs distincts derrière les clics. Les bots de CTR qui recyclent peu d'identités ne gonflent pas ce compteur.
 
 **En mandat** - Ne pas acheter de « CTR manipulation ». Ce compteur est là pour ça.
+
+**Mesurer** - Aucun équivalent public.
 
 ### 🟢 `unscaledIpPriorBadFraction`
 
@@ -268,6 +314,8 @@ Module : [`QualityNavboostCrapsCrapsData`](https://google-api-content-warehouse.
 
 **En mandat** - Même conclusion : la manipulation de clics est anticipée par le système.
 
+**Mesurer** - Aucun équivalent public.
+
 ### 🟢 `country`
 
 Module : [`QualityNavboostCrapsCrapsData`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.QualityNavboostCrapsCrapsData.html) - type `string`
@@ -277,6 +325,8 @@ Module : [`QualityNavboostCrapsCrapsData`](https://google-api-content-warehouse.
 **Lecture BlackCat** - Les données de clics sont découpées par pays (et par langue, appareil). Les signaux d'utilisateurs français ne servent pas forcément les résultats québécois.
 
 **En mandat** - Mesurer la performance par pays dans la Search Console. Le Canada se travaille comme un marché à part.
+
+**Mesurer** - Search Console, onglet Pays : clics, impressions, CTR et position par pays.
 
 **Preuve externe** - [DOJ - notes d'appel avec Pandu Nayak (PXR0357, 2025) : NavBoost, 13 mois de données, découpage par lieu et appareil](https://www.justice.gov/atr/media/1398866/dl)
 
@@ -290,6 +340,8 @@ Module : [`QualityNavboostCrapsCrapsData`](https://google-api-content-warehouse.
 
 **En mandat** - Analyser le CTR et les positions par appareil séparément.
 
+**Mesurer** - Search Console, onglet Appareils.
+
 **Preuve externe** - [DOJ - notes d'appel avec Pandu Nayak (PXR0357, 2025) : NavBoost, 13 mois de données, découpage par lieu et appareil](https://www.justice.gov/atr/media/1398866/dl)
 
 ### 🟢 `chromeInTotal`
@@ -301,6 +353,8 @@ Module : [`QualityNsrNsrData`](https://google-api-content-warehouse.hexdocs.pm/0
 **Lecture BlackCat** - Des vues issues de Chrome au niveau du site figurent dans les données de qualité. Google avait longtemps nié utiliser Chrome à ces fins.
 
 **En mandat** - Le trafic hors Google (direct, social, courriel, marque) n'est pas du bruit : il alimente un signal de site.
+
+**Mesurer** - Analytique : part du trafic direct et de marque. Search Console : volume des requêtes de marque.
 
 **Preuve externe** - [Wikipédia - 2024 Google Search documentation leak](https://en.wikipedia.org/wiki/2024_Google_Search_documentation_leak)
 
@@ -318,6 +372,8 @@ Module : [`CompressedQualitySignals`](https://google-api-content-warehouse.hexdo
 
 **En mandat** - Désindexer ou fusionner le contenu mince à l'échelle du site, après vérification GSC page par page.
 
+**Mesurer** - Crawler : pages indexables à faible contenu, croisées avec leurs impressions dans la Search Console.
+
 ### 🟢 `babyPandaV2Demotion`
 
 Module : [`CompressedQualitySignals`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.CompressedQualitySignals.html) - type `integer`
@@ -327,6 +383,8 @@ Module : [`CompressedQualitySignals`](https://google-api-content-warehouse.hexdo
 **Lecture BlackCat** - Une seconde couche de démotion de qualité s'applique par-dessus Panda.
 
 **En mandat** - Même traitement : la qualité moyenne du site compte, pas seulement celle des meilleures pages.
+
+**Mesurer** - Même mesure que pandaDemotion : part des pages faibles dans l'index.
 
 ### 🟢 `navDemotion`
 
@@ -338,6 +396,8 @@ Module : [`CompressedQualitySignals`](https://google-api-content-warehouse.hexdo
 
 **En mandat** - Menu lisible, fil d'Ariane, pas de pages cul-de-sac.
 
+**Mesurer** - Crawler : pages sans lien interne sortant, profondeur de clic supérieure à 3.
+
 ### 🟢 `serpDemotion`
 
 Module : [`CompressedQualitySignals`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.CompressedQualitySignals.html) - type `integer`
@@ -347,6 +407,8 @@ Module : [`CompressedQualitySignals`](https://google-api-content-warehouse.hexdo
 **Lecture BlackCat** - Démotion appliquée dans Qstar. Le nom évoque un retour issu du comportement en SERP ; c'est une interprétation.
 
 **En mandat** - Croiser avec les signaux de clics : une page boudée en SERP est candidate.
+
+**Mesurer** - Search Console : pages à fortes impressions et CTR anormalement bas pour leur position.
 
 ### 🟢 `exactMatchDomainDemotion`
 
@@ -358,6 +420,8 @@ Module : [`CompressedQualitySignals`](https://google-api-content-warehouse.hexdo
 
 **En mandat** - Préférer un nom de marque. Sur un EMD existant : compenser par une vraie marque, des mentions et du contenu solide.
 
+**Mesurer** - Search Console : volume de requêtes de marque par rapport aux requêtes génériques qui reprennent le nom de domaine.
+
 ### 🟢 `lowQuality`
 
 Module : [`CompressedQualitySignals`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.CompressedQualitySignals.html) - type `integer`
@@ -367,6 +431,8 @@ Module : [`CompressedQualitySignals`](https://google-api-content-warehouse.hexdo
 **Lecture BlackCat** - Score de basse qualité dérivé du NSR, appliqué dans Qstar.
 
 **En mandat** - Audit de contenu régulier : pages faibles améliorées, fusionnées ou retirées (avec vérification GSC).
+
+**Mesurer** - Search Console : pages indexées sans clic ni impression sur 3 mois.
 
 ### 🟢 `scamness`
 
@@ -378,6 +444,8 @@ Module : [`CompressedQualitySignals`](https://google-api-content-warehouse.hexdo
 
 **En mandat** - Coordonnées complètes, NEQ et adresse visibles, politique de retour claire, pas de faux compte à rebours.
 
+**Mesurer** - Audit manuel : coordonnées, numéro d'entreprise, politiques, absence de fausses urgences.
+
 ### 🟢 `clutterScore`
 
 Module : [`QualityNsrNsrData`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.QualityNsrNsrData.html) - type `number`
@@ -387,6 +455,8 @@ Module : [`QualityNsrNsrData`](https://google-api-content-warehouse.hexdocs.pm/0
 **Lecture BlackCat** - Pop-ups, bannières empilées, scripts publicitaires : le « clutter » est pénalisé au niveau du site.
 
 **En mandat** - Compter les éléments intrusifs au chargement mobile. Un seul pop-up, différé, ou aucun.
+
+**Mesurer** - Test mobile manuel et rapport Core Web Vitals de la Search Console.
 
 ### 🟢 `siteQualityStddev`
 
@@ -398,6 +468,8 @@ Module : [`QualityNsrNsrData`](https://google-api-content-warehouse.hexdocs.pm/0
 
 **En mandat** - Homogénéiser : mieux vaut 40 pages solides que 40 solides et 300 faibles.
 
+**Mesurer** - Distribution des clics par page dans la Search Console : beaucoup de pages à zéro clic signale un site inégal.
+
 ### 🟢 `tofu`
 
 Module : [`QualityNsrNsrData`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.QualityNsrNsrData.html) - type `number`
@@ -407,6 +479,8 @@ Module : [`QualityNsrNsrData`](https://google-api-content-warehouse.hexdocs.pm/0
 **Lecture BlackCat** - Prédicteur de qualité du site fondé sur le contenu lui-même.
 
 **En mandat** - La qualité éditoriale globale se travaille comme un actif de site, pas page par page.
+
+**Mesurer** - Aucun équivalent public.
 
 <a id="contenu"></a>
 
@@ -422,6 +496,8 @@ Module : [`QualityNsrPQData`](https://google-api-content-warehouse.hexdocs.pm/0.
 
 **En mandat** - Mettre dans chaque article ce qui coûte à produire : données propres, captures, tableau, cas réel, avis signé.
 
+**Mesurer** - Grille manuelle par article : données propres, captures, tableau, cas réel, avis signé (au moins deux sur cinq).
+
 ### 🟢 `OriginalContentScore`
 
 Module : [`PerDocData`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.PerDocData.html) - type `integer`
@@ -431,6 +507,8 @@ Module : [`PerDocData`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/Go
 **Lecture BlackCat** - Score d'originalité calculé pour les pages à faible contenu. Page courte et non originale : double peine probable.
 
 **En mandat** - Les pages courtes (fiches, catégories) doivent contenir un texte qui n'existe nulle part ailleurs.
+
+**Mesurer** - Recherche entre guillemets d'une phrase de la page : apparaît-elle ailleurs ?
 
 ### 🟢 `ugcDiscussionEffortScore`
 
@@ -442,6 +520,8 @@ Module : [`CompressedQualitySignals`](https://google-api-content-warehouse.hexdo
 
 **En mandat** - Sur Reddit : des réponses longues, utiles et sourcées. Le one-liner promotionnel ne passe pas.
 
+**Mesurer** - Aucun équivalent public. Indice : votes et réponses obtenus sur les discussions.
+
 ### 🟢 `productReviewPUhqPage`
 
 Module : [`CompressedQualitySignals`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.CompressedQualitySignals.html) - type `integer`
@@ -451,6 +531,8 @@ Module : [`CompressedQualitySignals`](https://google-api-content-warehouse.hexdo
 **Lecture BlackCat** - Les pages d'avis produits ont leurs propres classifieurs (promotion et démotion, page et site).
 
 **En mandat** - Pour un comparatif : tests réels, photos propres, critères explicites, inconvénients assumés.
+
+**Mesurer** - Search Console : évolution des pages d'avis après les mises à jour Google sur les avis.
 
 ### 🟢 `productReviewPDemoteSite`
 
@@ -462,6 +544,8 @@ Module : [`CompressedQualitySignals`](https://google-api-content-warehouse.hexdo
 
 **En mandat** - Un site d'affiliation faible plombe l'ensemble du domaine, pas seulement ses pages d'avis.
 
+**Mesurer** - Search Console : trafic du site entier comparé à celui de la section avis.
+
 ### 🟢 `ymylHealthScore`
 
 Module : [`PerDocData`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.PerDocData.html) - type `integer`
@@ -471,6 +555,8 @@ Module : [`PerDocData`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/Go
 **Lecture BlackCat** - Le YMYL n'est pas qu'un concept des Quality Rater Guidelines : un classifieur santé note chaque document.
 
 **En mandat** - Cliniques et santé : auteur qualifié, révision professionnelle, sources médicales, date de mise à jour.
+
+**Mesurer** - Audit manuel : auteur qualifié, révision, sources, date visibles.
 
 ### 🟢 `ymylNewsScore`
 
@@ -482,6 +568,8 @@ Module : [`PerDocData`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/Go
 
 **En mandat** - Médias : signature, date, sources, correctifs visibles.
 
+**Mesurer** - Audit manuel : signature, date, sources, politique de correction.
+
 ### 🟢 `commercialScore`
 
 Module : [`PerDocData`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.PerDocData.html) - type `number`
@@ -492,6 +580,8 @@ Module : [`PerDocData`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/Go
 
 **En mandat** - Séparer l'intention : guides informatifs d'un côté, pages de vente de l'autre, reliés par le maillage.
 
+**Mesurer** - Search Console : requêtes informationnelles (comment, pourquoi) qui atterrissent sur des pages de vente.
+
 ### 🟡 `chard`
 
 Module : [`QualityNsrPQData`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.QualityNsrPQData.html) - type `integer`
@@ -501,6 +591,8 @@ Module : [`QualityNsrPQData`](https://google-api-content-warehouse.hexdocs.pm/0.
 **Lecture BlackCat** - Prédiction de qualité au niveau de l'URL. La doc ne détaille pas le modèle.
 
 **En mandat** - Rien d'actionnable directement ; à suivre dans les futures analyses.
+
+**Mesurer** - Aucun équivalent public.
 
 <a id="topique"></a>
 
@@ -516,6 +608,8 @@ Module : [`QualityAuthorityTopicEmbeddingsVersionedItem`](https://google-api-con
 
 **En mandat** - Définir le sujet central du site et couper ou isoler ce qui s'en éloigne.
 
+**Mesurer** - Search Console : part des clics venant de requêtes liées au sujet central.
+
 ### 🟢 `siteRadius`
 
 Module : [`QualityAuthorityTopicEmbeddingsVersionedItem`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.QualityAuthorityTopicEmbeddingsVersionedItem.html) - type `number`
@@ -525,6 +619,8 @@ Module : [`QualityAuthorityTopicEmbeddingsVersionedItem`](https://google-api-con
 **Lecture BlackCat** - Distance entre chaque page et le « centre » sémantique du site. L'article hors sujet pour attraper du trafic s'éloigne du rayon.
 
 **En mandat** - Avant de publier : la page renforce-t-elle le sujet du site ou l'étire-t-elle ?
+
+**Mesurer** - Search Console : pages dont les requêtes n'ont aucun lien avec le sujet du site.
 
 ### 🟢 `siteEmbedding`
 
@@ -536,6 +632,8 @@ Module : [`QualityAuthorityTopicEmbeddingsVersionedItem`](https://google-api-con
 
 **En mandat** - Cartographier les clusters de contenu et combler les trous du sujet central.
 
+**Mesurer** - Cartographie des requêtes de la Search Console par thème.
+
 ### 🟢 `titlematchScore`
 
 Module : [`QualityNsrNsrData`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.QualityNsrNsrData.html) - type `number`
@@ -545,6 +643,8 @@ Module : [`QualityNsrNsrData`](https://google-api-content-warehouse.hexdocs.pm/0
 **Lecture BlackCat** - Un score de site mesure à quel point les titres correspondent aux requêtes réelles. Les titres « créatifs » qui ne reprennent pas les mots des internautes coûtent.
 
 **En mandat** - Réécrire les balises title à partir des requêtes réelles de la Search Console.
+
+**Mesurer** - Search Console, filtre par page : comparer les requêtes principales et la balise title.
 
 <a id="temps"></a>
 
@@ -560,6 +660,8 @@ Module : [`PerDocData`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/Go
 
 **En mandat** - Nouveau domaine : prévoir des mois de montée, garder un rythme naturel, éviter les pics de liens.
 
+**Mesurer** - Date de premier enregistrement du domaine et courbe d'impressions des premiers mois dans la Search Console.
+
 ### 🟡 `domainAge`
 
 Module : [`PerDocData`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.PerDocData.html) - type `integer`
@@ -569,6 +671,8 @@ Module : [`PerDocData`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/Go
 **Lecture BlackCat** - L'âge du domaine est stocké, en plus de hostAge.
 
 **En mandat** - Ne pas changer de domaine à la légère lors d'une refonte.
+
+**Mesurer** - Date d'enregistrement du domaine (WHOIS).
 
 ### 🟢 `registrationinfo`
 
@@ -580,6 +684,8 @@ Module : [`CompositeDoc`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/
 
 **En mandat** - Méfiance sur les domaines expirés : leur passé est dans les données.
 
+**Mesurer** - Historique WHOIS et archives du domaine avant rachat.
+
 ### 🟢 `semanticDate`
 
 Module : [`PerDocData`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.PerDocData.html) - type `integer`
@@ -589,6 +695,8 @@ Module : [`PerDocData`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/Go
 **Lecture BlackCat** - Google estime la date réelle du contenu à partir du texte, des ancres et des documents liés. Changer la date affichée sans toucher le contenu ne trompe pas ce calcul.
 
 **En mandat** - Une mise à jour doit être réelle : données, exemples et sections modifiés, pas seulement la date.
+
+**Mesurer** - Comparer la date affichée et ce qui a réellement changé dans la page.
 
 ### 🟢 `bylineDate`
 
@@ -600,6 +708,8 @@ Module : [`NlpSaftDocument`](https://google-api-content-warehouse.hexdocs.pm/0.4
 
 **En mandat** - Date visible, cohérente avec datePublished et dateModified du schema.
 
+**Mesurer** - Date affichée dans les résultats Google comparée à la date visible et au balisage.
+
 ### 🟢 `lastSignificantUpdate`
 
 Module : [`CompositeDocQualitySignals`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.CompositeDocQualitySignals.html) - type `object`
@@ -609,6 +719,8 @@ Module : [`CompositeDocQualitySignals`](https://google-api-content-warehouse.hex
 **Lecture BlackCat** - Google distingue une « mise à jour significative » d'une retouche.
 
 **En mandat** - Regrouper les retouches en vraies mises à jour substantielles.
+
+**Mesurer** - Journal des mises à jour éditoriales par page.
 
 <a id="entites"></a>
 
@@ -624,6 +736,8 @@ Module : [`RepositoryWebrefDetailedEntityScores`](https://google-api-content-war
 
 **En mandat** - Auteurs réels, page auteur, sameAs vers LinkedIn et les profils publics, schema Person.
 
+**Mesurer** - Test de résultats enrichis : balisage Person et page auteur détectés.
+
 ### 🟡 `authorObfuscatedGaiaStr`
 
 Module : [`PerDocData`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.PerDocData.html) - type `list`
@@ -634,6 +748,8 @@ Module : [`PerDocData`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/Go
 
 **En mandat** - Cohérence d'identité de l'auteur partout où il publie.
 
+**Mesurer** - Aucun équivalent public.
+
 ### 🟢 `cdoc`
 
 Module : [`RepositoryWebrefEntityJoin`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.RepositoryWebrefEntityJoin.html) - type `list`
@@ -643,6 +759,8 @@ Module : [`RepositoryWebrefEntityJoin`](https://google-api-content-warehouse.hex
 **Lecture BlackCat** - Chaque entité a ses pages de référence. Être la page de référence d'une entité (sa marque, son service) est l'objectif.
 
 **En mandat** - Une page « À propos » et des pages services qui décrivent l'entité sans ambiguïté, plus Wikidata si possible.
+
+**Mesurer** - Recherche du nom de marque : panneau de connaissances présent, page du site en premier résultat.
 
 <a id="video"></a>
 
@@ -658,6 +776,8 @@ Module : [`VideoContentSearchVideoAnchor`](https://google-api-content-warehouse.
 
 **En mandat** - Chapitres YouTube explicites, horodatés, avec des libellés qui reprennent les requêtes.
 
+**Mesurer** - Résultats Google de la vidéo : moments clés affichés ou non.
+
 ### 🟢 `labelScore`
 
 Module : [`VideoContentSearchVideoAnchor`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.VideoContentSearchVideoAnchor.html) - type `number`
@@ -667,6 +787,8 @@ Module : [`VideoContentSearchVideoAnchor`](https://google-api-content-warehouse.
 **Lecture BlackCat** - Le libellé de chaque chapitre a son propre score de confiance.
 
 **En mandat** - Des libellés de chapitre courts et descriptifs, pas « Partie 2 ».
+
+**Mesurer** - Moments clés affichés dans Google : libellés repris tels quels ou réécrits.
 
 ### 🟢 `contextText`
 
@@ -678,6 +800,8 @@ Module : [`VideoContentSearchVideoAnchor`](https://google-api-content-warehouse.
 
 **En mandat** - Prononcer les termes clés clairement. Fournir des sous-titres propres.
 
+**Mesurer** - Transcription automatique YouTube : termes clés correctement reconnus.
+
 ### 🟢 `score`
 
 Module : [`VideoContentSearchVideoAnchors`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.VideoContentSearchVideoAnchors.html) - type `number`
@@ -688,6 +812,8 @@ Module : [`VideoContentSearchVideoAnchors`](https://google-api-content-warehouse
 
 **En mandat** - Un découpage complet et cohérent plutôt que deux chapitres isolés.
 
+**Mesurer** - Nombre de moments clés affichés par rapport aux chapitres déclarés.
+
 ### 🟢 `videoIntroduction`
 
 Module : [`VideoContentSearchVideoAnchors`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.VideoContentSearchVideoAnchors.html) - type `object`
@@ -697,6 +823,8 @@ Module : [`VideoContentSearchVideoAnchors`](https://google-api-content-warehouse
 **Lecture BlackCat** - Le segment d'introduction est identifié à part.
 
 **En mandat** - Intro courte. La réponse doit arriver vite.
+
+**Mesurer** - YouTube Studio : rétention d'audience sur les 30 premières secondes.
 
 <a id="abus"></a>
 
@@ -712,6 +840,8 @@ Module : [`AbuseiamVerdict`](https://google-api-content-warehouse.hexdocs.pm/0.4
 
 **En mandat** - Contenus sensibles ou réglementés : vérifier la visibilité par pays.
 
+**Mesurer** - Search Console, onglet Pays : chute brutale dans un seul pays.
+
 ### 🟢 `durationMins`
 
 Module : [`AbuseiamVerdict`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.AbuseiamVerdict.html) - type `integer`
@@ -721,6 +851,8 @@ Module : [`AbuseiamVerdict`](https://google-api-content-warehouse.hexdocs.pm/0.4
 **Lecture BlackCat** - Certains verdicts sont temporaires.
 
 **En mandat** - Après un nettoyage (piratage, spam), documenter la date et suivre la reprise.
+
+**Mesurer** - Search Console : rapports Actions manuelles et Problèmes de sécurité, puis courbe de reprise.
 
 ### 🟢 `isLegalIssued`
 
@@ -732,6 +864,8 @@ Module : [`AbuseiamVerdict`](https://google-api-content-warehouse.hexdocs.pm/0.4
 
 **En mandat** - Gestion d'e-réputation : connaître les voies légales de retrait et leur trace.
 
+**Mesurer** - Base Lumen : demandes de retrait visant le domaine.
+
 ### 🟢 `ageYears`
 
 Module : [`AbuseiamAgeRestriction`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.AbuseiamAgeRestriction.html) - type `integer`
@@ -741,6 +875,8 @@ Module : [`AbuseiamAgeRestriction`](https://google-api-content-warehouse.hexdocs
 **Lecture BlackCat** - Restrictions par tranche d'âge.
 
 **En mandat** - Sites de produits pour adultes : s'attendre à une visibilité filtrée pour une partie de l'audience.
+
+**Mesurer** - Aucun équivalent public direct. Indice : écart d'impressions avec SafeSearch activé ou non.
 
 <a id="index"></a>
 
@@ -756,6 +892,8 @@ Module : [`PerDocData`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/Go
 
 **En mandat** - « Indexée » ne veut pas dire « éligible ». Suivre les impressions réelles par page, pas seulement le statut d'indexation.
 
+**Mesurer** - Search Console : pages indexées avec zéro impression sur 3 mois.
+
 ### 🟢 `leadingtext`
 
 Module : [`DocProperties`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.DocProperties.html) - type `object`
@@ -765,6 +903,8 @@ Module : [`DocProperties`](https://google-api-content-warehouse.hexdocs.pm/0.4.0
 **Lecture BlackCat** - Un détecteur repère le texte d'ouverture de la page pour les snippets.
 
 **En mandat** - Le premier paragraphe doit pouvoir servir d'extrait tel quel : il répond.
+
+**Mesurer** - Comparer l'extrait affiché dans Google et le premier paragraphe de la page.
 
 ## Ce que le leak ne contient pas
 

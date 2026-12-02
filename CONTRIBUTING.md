@@ -23,7 +23,7 @@ python scripts/atlas.py check
 python scripts/atlas.py build
 ```
 
-`ATLAS.md`, `atlas/atlas.json` et `docs/index.html` sont générés : ne les modifiez pas à la main.
+`ATLAS.md`, `ATLAS.en.md`, `atlas/atlas.json` et `docs/index.html` sont générés : ne les modifiez pas à la main.
 
 ## Champs d'une entrée
 
@@ -37,6 +37,8 @@ python scripts/atlas.py build
 | `doc` | Extrait court de la description d'origine, en anglais |
 | `lecture` | Interprétation, présentée comme telle |
 | `action` | Ce qu'on vérifie ou fait concrètement |
+| `mesure` | Signal public le plus proche (Search Console, crawler...), présenté comme une approximation |
+| `lecture_en`, `action_en`, `mesure_en` | Versions anglaises |
 | `preuves` | Optionnel : sources externes (label + url) |
 
 ## Ce qui est refusé

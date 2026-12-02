@@ -1,5 +1,11 @@
 # Journal des versions
 
+## v1.1.0 - 2026-12-01
+
+- Version anglaise complète : `lecture_en`, `action_en`, familles et mythes traduits, [ATLAS.en.md](ATLAS.en.md), bouton FR / EN dans l'[explorateur](https://blackcat-seo.github.io/leak-atlas/?lang=en) ([#1](https://github.com/blackcat-seo/leak-atlas/issues/1)).
+- Nouveau champ « Mesurer » (`mesure`, `mesure_en`) : le signal public le plus proche pour chaque attribut ([#2](https://github.com/blackcat-seo/leak-atlas/issues/2)).
+- CLI : option `--en`.
+
 ## v1.0.0 - 2026-12-01
 
 Première version publique.
