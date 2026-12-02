@@ -5,6 +5,32 @@
     "base_url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.",
     "verifie_le": "2026-12-01"
   },
+  "familles": {
+    "autorite": "Autorité du site",
+    "liens": "Liens et ancres",
+    "clics": "Clics et NavBoost",
+    "demotions": "Qualité et démotions",
+    "contenu": "Contenu et effort",
+    "topique": "Focus thématique et embeddings",
+    "temps": "Âge, dates et fraîcheur",
+    "entites": "Entités et auteurs",
+    "video": "Vidéo et ancres temporelles",
+    "abus": "Abus, restrictions et verdicts",
+    "index": "Index et snippets"
+  },
+  "familles_en": {
+    "autorite": "Site authority",
+    "liens": "Links and anchors",
+    "clics": "Clicks and NavBoost",
+    "demotions": "Quality and demotions",
+    "contenu": "Content and effort",
+    "topique": "Topical focus and embeddings",
+    "temps": "Age, dates and freshness",
+    "entites": "Entities and authors",
+    "video": "Video and timed anchors",
+    "abus": "Abuse, restrictions and verdicts",
+    "index": "Index and snippets"
+  },
   "attributs": [
     {
       "id": "siteAuthority",
@@ -21,9 +47,14 @@
           "url": "https://en.wikipedia.org/wiki/2024_Google_Search_documentation_leak"
         }
       ],
+      "lecture_en": "Google long denied using any 'domain authority'. This field exists, is computed at site level and applied in Qstar. It is not Moz DA or Ahrefs DR: nobody outside Google measures it.",
+      "action_en": "Stop buying or selling links on a third-party DA alone. Judge a site on what plausibly feeds a site score: real traffic, age, its own inbound links, topical consistency.",
+      "mesure": "Aucun équivalent public. Indices : nombre de domaines référents (rapport Liens de la Search Console), recherches de marque, ancienneté du domaine.",
+      "mesure_en": "No public equivalent. Proxies: referring domains (Search Console Links report), branded searches, domain age.",
       "attribut": "siteAuthority",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.CompressedQualitySignals.html",
-      "famille_label": "Autorité du site"
+      "famille_label": "Autorité du site",
+      "famille_label_en": "Site authority"
     },
     {
       "id": "authorityPromotion",
@@ -34,9 +65,14 @@
       "doc": "authority promotion: converted from QualityBoost.authority.boost",
       "lecture": "Une promotion (boost) distincte de siteAuthority. La doc ne dit pas ce qui la déclenche. Toute affirmation précise sur sa formule relève de l'hypothèse.",
       "action": "Ne rien promettre dessus. Le travailler indirectement via les signaux d'autorité documentés.",
+      "lecture_en": "A boost distinct from siteAuthority. The doc does not say what triggers it; any precise claim about its formula is a guess.",
+      "action_en": "Promise nothing about it. Work it indirectly through documented authority signals.",
+      "mesure": "Aucun équivalent public.",
+      "mesure_en": "No public equivalent.",
       "attribut": "authorityPromotion",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.CompressedQualitySignals.html",
-      "famille_label": "Autorité du site"
+      "famille_label": "Autorité du site",
+      "famille_label_en": "Site authority"
     },
     {
       "id": "unauthoritativeScore",
@@ -47,9 +83,14 @@
       "doc": "Unauthoritative score. Used as one of the web page quality qstar signals.",
       "lecture": "Le pendant négatif : Google ne mesure pas seulement l'autorité, il mesure aussi son absence. C'est un signal au niveau de la page.",
       "action": "Sur les pages YMYL ou d'expertise : auteur identifié, sources citées, données datées, mentions vérifiables. Une page « orpheline d'expertise » est une cible.",
+      "lecture_en": "The negative counterpart: Google measures the absence of authority too, at page level.",
+      "action_en": "On YMYL or expertise pages: named author, cited sources, dated data, verifiable mentions.",
+      "mesure": "Audit manuel des pages clés : auteur, sources, date, mentions vérifiables présentes ou non.",
+      "mesure_en": "Manual audit of key pages: author, sources, date, verifiable mentions present or not.",
       "attribut": "unauthoritativeScore",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.CompressedQualitySignals.html",
-      "famille_label": "Autorité du site"
+      "famille_label": "Autorité du site",
+      "famille_label_en": "Site authority"
     },
     {
       "id": "homepagePagerankNs",
@@ -60,9 +101,14 @@
       "doc": "The page-rank of the homepage of the site. Copied from the cdoc.doc().pagerank_ns() of the homepage.",
       "lecture": "Chaque document transporte le PageRank de la page d'accueil de son site. La home est le réservoir : sa force est recopiée sur toutes les pages.",
       "action": "Envoyer une part des liens acquis vers la home, pas seulement vers les pages profondes. Vérifier que la home relaie bien vers les pages stratégiques.",
+      "lecture_en": "Every document carries the PageRank of its site's homepage. The homepage is the reservoir: its strength is copied onto every page.",
+      "action_en": "Send part of acquired links to the homepage, not only to deep pages. Check the homepage links to strategic pages.",
+      "mesure": "Rapport Liens de la Search Console : part des liens externes qui pointent vers la page d'accueil.",
+      "mesure_en": "Search Console Links report: share of external links pointing to the homepage.",
       "attribut": "homepagePagerankNs",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.PerDocData.html",
-      "famille_label": "Autorité du site"
+      "famille_label": "Autorité du site",
+      "famille_label_en": "Site authority"
     },
     {
       "id": "smallPersonalSite",
@@ -73,9 +119,14 @@
       "doc": "Score of small personal site promotion go/promoting-personal-blogs-v1",
       "lecture": "Il existe une promotion dédiée aux petits sites personnels et blogues. Pour une PME ou un expert solo, avoir l'air d'une vraie personne peut être un avantage, pas un défaut.",
       "action": "Pour les consultants et indépendants : assumer la voix personnelle, signer, montrer la personne.",
+      "lecture_en": "There is a dedicated promotion for small personal sites and blogs. For a solo expert, looking like a real person can be an advantage.",
+      "action_en": "For consultants and freelancers: own the personal voice, sign content, show the person.",
+      "mesure": "Aucun équivalent public.",
+      "mesure_en": "No public equivalent.",
       "attribut": "smallPersonalSite",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.QualityNsrNsrData.html",
-      "famille_label": "Autorité du site"
+      "famille_label": "Autorité du site",
+      "famille_label_en": "Site authority"
     },
     {
       "id": "isElectionAuthority",
@@ -86,9 +137,14 @@
       "doc": "Bit to determine whether the site has the election authority signal",
       "lecture": "Preuve que Google tient des listes blanches thématiques au niveau du site. La logique « whitelist par sujet sensible » ne se limite probablement pas aux élections ; c'est une hypothèse.",
       "action": "Sur les sujets sensibles, se faire citer par les sources institutionnelles plutôt que de les concurrencer.",
+      "lecture_en": "Proof that Google keeps topical allow-lists at site level. That the logic extends beyond elections is a hypothesis.",
+      "action_en": "On sensitive topics, get cited by institutional sources rather than compete with them.",
+      "mesure": "Aucun équivalent public.",
+      "mesure_en": "No public equivalent.",
       "attribut": "isElectionAuthority",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.QualityNsrNsrData.html",
-      "famille_label": "Autorité du site"
+      "famille_label": "Autorité du site",
+      "famille_label_en": "Site authority"
     },
     {
       "id": "pagerankWeight",
@@ -99,9 +155,14 @@
       "doc": "Weight to be stored in linkmaps for pageranker",
       "lecture": "Chaque ancre porte son propre poids pour le calcul du PageRank : tous les liens ne transmettent pas la même chose. La doc ne donne pas la formule.",
       "action": "Un lien se juge à la page source et à sa place dans la page, pas au domaine seul.",
+      "lecture_en": "Each anchor carries its own weight for PageRank: not all links pass the same value. The doc gives no formula.",
+      "action_en": "Judge a link by its source page and its position in that page, not by the domain alone.",
+      "mesure": "Aucun équivalent public. Vérifier à la main la page source : indexée, maillée, lien dans le corps du texte.",
+      "mesure_en": "No public equivalent. Check the source page manually: indexed, internally linked, link in body copy.",
       "attribut": "pagerankWeight",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.AnchorsAnchor.html",
-      "famille_label": "Liens et ancres"
+      "famille_label": "Liens et ancres",
+      "famille_label_en": "Links and anchors"
     },
     {
       "id": "isLocal",
@@ -112,9 +173,14 @@
       "doc": "The bit ~roughly~ indicates whether an anchor's source and target pages are on the same domain.",
       "lecture": "Lien interne et lien externe sont marqués différemment dès l'ancre.",
       "action": "Traiter le maillage interne comme un levier à part entière, avec ses propres règles d'ancres.",
+      "lecture_en": "Internal and external links are flagged differently from the anchor itself.",
+      "action_en": "Treat internal linking as a lever of its own, with its own anchor rules.",
+      "mesure": "Crawler : liens internes entrants par page et texte d'ancrage interne.",
+      "mesure_en": "Crawler: inbound internal links per page and internal anchor text.",
       "attribut": "isLocal",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.AnchorsAnchor.html",
-      "famille_label": "Liens et ancres"
+      "famille_label": "Liens et ancres",
+      "famille_label_en": "Links and anchors"
     },
     {
       "id": "sourceType",
@@ -125,9 +191,14 @@
       "doc": "is to record the quality of the anchor's source page and is correlated with but not identical to the index tier of the source page.",
       "lecture": "La qualité de la page source est encodée sur le lien, en lien avec le tier d'index de cette page. Un lien depuis une page reléguée dans un tier bas vaut moins, c'est cohérent avec la doc.",
       "action": "Avant de placer un article : vérifier que la page cible du média est indexée, maillée et reçoit du trafic. Un article enterré en page 40 d'un blogue ne vaut presque rien.",
+      "lecture_en": "Source page quality is encoded on the link, correlated with that page's index tier. A link from a page relegated to a low tier is worth less, consistent with the doc.",
+      "action_en": "Before placing an article: check the target page on the media site is indexed, linked and gets traffic. An article buried on page 40 of a blog is worth almost nothing.",
+      "mesure": "Requête site: sur l'URL source ; présence de la page dans le maillage du média (accueil, catégorie).",
+      "mesure_en": "site: query on the source URL; is the page linked from the media's homepage or a category.",
       "attribut": "sourceType",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.AnchorsAnchor.html",
-      "famille_label": "Liens et ancres"
+      "famille_label": "Liens et ancres",
+      "famille_label_en": "Links and anchors"
     },
     {
       "id": "AnchorsAnchorSource.nsr",
@@ -138,9 +209,14 @@
       "doc": "This NSR value has range [0,1000] and is the original value [0.0,1.0] multiplied by 1000",
       "lecture": "Le score de qualité du site source (NSR) voyage avec le lien.",
       "action": "Choisir les médias sur leur qualité éditoriale réelle, pas sur leur prix ni leur DA.",
+      "lecture_en": "The source site's quality score (NSR) travels with the link.",
+      "action_en": "Pick media on real editorial quality, not on price or DA.",
+      "mesure": "Aucun équivalent public. Indices : trafic estimé du média, signature des articles, fréquence de publication.",
+      "mesure_en": "No public equivalent. Proxies: estimated media traffic, bylines, publishing frequency.",
       "attribut": "nsr",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.AnchorsAnchorSource.html",
-      "famille_label": "Liens et ancres"
+      "famille_label": "Liens et ancres",
+      "famille_label_en": "Links and anchors"
     },
     {
       "id": "AnchorsAnchorSource.spamrank",
@@ -151,9 +227,14 @@
       "doc": "uint16 scale",
       "lecture": "Un spamrank est attaché à la source de chaque lien. Le réseau de sites poubelles laisse une trace.",
       "action": "Auditer les profils de liens entrants des médias avant d'y publier.",
+      "lecture_en": "A spamrank is attached to every link source. Junk site networks leave a trace.",
+      "action_en": "Audit the inbound link profile of a media site before publishing there.",
+      "mesure": "Outil de backlinks tiers : profil de liens entrants du média (ancres, domaines).",
+      "mesure_en": "Third-party backlink tool: the media site's own inbound link profile (anchors, domains).",
       "attribut": "spamrank",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.AnchorsAnchorSource.html",
-      "famille_label": "Liens et ancres"
+      "famille_label": "Liens et ancres",
+      "famille_label_en": "Links and anchors"
     },
     {
       "id": "AnchorsAnchorSource.outsites",
@@ -164,9 +245,14 @@
       "doc": "approx num of pointed-to sites",
       "lecture": "Google compte vers combien de sites une page source pointe. La ferme d'articles sponsorisés à 40 liens sortants est mesurable.",
       "action": "Éviter les pages « roundup » qui lient 30 marques. Préférer un article où le client est le sujet.",
+      "lecture_en": "Google counts how many sites a source page links to. A sponsored article farm with 40 outbound links is measurable.",
+      "action_en": "Avoid roundup pages linking to 30 brands. Prefer an article where the client is the subject.",
+      "mesure": "Compter les liens externes sortants de la page source.",
+      "mesure_en": "Count external outbound links on the source page.",
       "attribut": "outsites",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.AnchorsAnchorSource.html",
-      "famille_label": "Liens et ancres"
+      "famille_label": "Liens et ancres",
+      "famille_label_en": "Links and anchors"
     },
     {
       "id": "AnchorsAnchorSource.localCountryCodes",
@@ -177,9 +263,14 @@
       "doc": "Countries to which the source page is local/most relevant",
       "lecture": "La pertinence géographique de la source est notée sur le lien. Pour un client québécois, un lien de média québécois et un lien de média français ne racontent pas la même chose.",
       "action": "Prioriser les médias du marché ciblé. Pour le Québec : médias québécois et canadiens d'abord.",
+      "lecture_en": "The source's geographic relevance is recorded on the link. For a Quebec client, a Quebec media link and a France media link do not say the same thing.",
+      "action_en": "Prioritize media in the target market. For Quebec: Quebec and Canadian media first.",
+      "mesure": "Rapport Liens de la Search Console : pays des domaines référents.",
+      "mesure_en": "Search Console Links report: country of referring domains.",
       "attribut": "localCountryCodes",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.AnchorsAnchorSource.html",
-      "famille_label": "Liens et ancres"
+      "famille_label": "Liens et ancres",
+      "famille_label_en": "Links and anchors"
     },
     {
       "id": "anchorMismatchDemotion",
@@ -190,9 +281,14 @@
       "doc": "anchor_mismatch_demotion: converted from QualityBoost.mismatched.boost.",
       "lecture": "Une démotion existe quand les ancres ne correspondent pas à la page cible. L'ancre exacte forcée vers une page qui ne parle pas du sujet est sanctionnable.",
       "action": "Ancres descriptives et variées, toujours cohérentes avec le contenu réel de la page cible.",
+      "lecture_en": "A demotion exists when anchors do not match the target page. A forced exact-match anchor to an off-topic page is punishable.",
+      "action_en": "Descriptive, varied anchors, always consistent with the target page's actual content.",
+      "mesure": "Rapport Liens de la Search Console : textes d'ancrage les plus fréquents, comparés au sujet des pages ciblées.",
+      "mesure_en": "Search Console Links report: top anchor texts, compared with the target pages' topics.",
       "attribut": "anchorMismatchDemotion",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.CompressedQualitySignals.html",
-      "famille_label": "Liens et ancres"
+      "famille_label": "Liens et ancres",
+      "famille_label_en": "Links and anchors"
     },
     {
       "id": "phraseAnchorSpamDays",
@@ -203,9 +299,14 @@
       "doc": "Over how many days 80% of these phrases were discovered.",
       "lecture": "Google mesure la vitesse d'apparition des ancres. Un pic d'ancres spammy en quelques jours est détecté et les ancres créées pendant le pic sont étiquetées LINK_SPAM_PHRASE_SPIKE.",
       "action": "Étaler les campagnes de liens dans le temps. Jamais 20 ancres identiques en une semaine.",
+      "lecture_en": "Google measures how fast anchors appear. A spike of spammy anchors over a few days is detected, and anchors created during the spike are tagged LINK_SPAM_PHRASE_SPIKE.",
+      "action_en": "Spread link campaigns over time. Never 20 identical anchors in one week.",
+      "mesure": "Historique des campagnes de liens : dates de mise en ligne et ancres utilisées.",
+      "mesure_en": "Link campaign history: go-live dates and anchors used.",
       "attribut": "phraseAnchorSpamDays",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.IndexingDocjoinerAnchorPhraseSpamInfo.html",
-      "famille_label": "Liens et ancres"
+      "famille_label": "Liens et ancres",
+      "famille_label_en": "Links and anchors"
     },
     {
       "id": "phraseAnchorSpamPenalty",
@@ -216,9 +317,14 @@
       "doc": "Combined penalty for anchor demotion.",
       "lecture": "Le pic d'ancres débouche sur une pénalité chiffrée, pas seulement sur une neutralisation.",
       "action": "Surveiller les attaques de negative SEO par ancres et documenter les dates de pic.",
+      "lecture_en": "The anchor spike leads to a quantified penalty, not just neutralization.",
+      "action_en": "Monitor negative SEO anchor attacks and document spike dates.",
+      "mesure": "Rapport Liens de la Search Console : apparition soudaine de domaines référents avec la même ancre.",
+      "mesure_en": "Search Console Links report: sudden appearance of referring domains with the same anchor.",
       "attribut": "phraseAnchorSpamPenalty",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.IndexingDocjoinerAnchorPhraseSpamInfo.html",
-      "famille_label": "Liens et ancres"
+      "famille_label": "Liens et ancres",
+      "famille_label_en": "Links and anchors"
     },
     {
       "id": "numOffdomainAnchors",
@@ -229,9 +335,14 @@
       "doc": "The total number of offdomain anchors seen by the NSR pipeline for this page.",
       "lecture": "Le volume de liens externes vers une page entre dans le pipeline de qualité NSR, pas seulement dans le PageRank.",
       "action": "Faire recevoir des liens externes aux pages de service, pas uniquement à la home.",
+      "lecture_en": "The volume of external links to a page feeds the NSR quality pipeline, not only PageRank.",
+      "action_en": "Get external links to service pages, not only to the homepage.",
+      "mesure": "Rapport Liens de la Search Console : pages les plus liées en externe.",
+      "mesure_en": "Search Console Links report: top externally linked pages.",
       "attribut": "numOffdomainAnchors",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.QualityNsrPQData.html",
-      "famille_label": "Liens et ancres"
+      "famille_label": "Liens et ancres",
+      "famille_label_en": "Links and anchors"
     },
     {
       "id": "goodClicks",
@@ -248,9 +359,14 @@
           "url": "https://www.justice.gov/atr/media/1398866/dl"
         }
       ],
+      "lecture_en": "NavBoost counts 'good' clicks. Google's testimony in the US antitrust trial confirmed NavBoost exists; the leak shows its structure.",
+      "action_en": "Optimize title + meta for intent, then deliver on the promise above the fold.",
+      "mesure": "Search Console : CTR par requête et par page.",
+      "mesure_en": "Search Console: CTR per query and per page.",
       "attribut": "goodClicks",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.QualityNavboostCrapsCrapsData.html",
-      "famille_label": "Clics et NavBoost"
+      "famille_label": "Clics et NavBoost",
+      "famille_label_en": "Clicks and NavBoost"
     },
     {
       "id": "badClicks",
@@ -261,9 +377,14 @@
       "doc": "(pas de description dans la doc)",
       "lecture": "Les « mauvais » clics sont comptés à part. La doc ne les définit pas ; le retour rapide à la SERP est l'interprétation la plus répandue, pas une certitude.",
       "action": "Traquer les pages au CTR correct mais à la conversion nulle : promesse de SERP non tenue.",
+      "lecture_en": "'Bad' clicks are counted separately. The doc does not define them; quick return to the SERP is the most common reading, not a certainty.",
+      "action_en": "Hunt pages with decent CTR but zero conversion: a SERP promise not kept.",
+      "mesure": "Search Console (CTR) croisée avec les conversions ou le taux d'engagement dans l'outil d'analytique.",
+      "mesure_en": "Search Console CTR cross-checked with conversions or engagement in your analytics tool.",
       "attribut": "badClicks",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.QualityNavboostCrapsCrapsData.html",
-      "famille_label": "Clics et NavBoost"
+      "famille_label": "Clics et NavBoost",
+      "famille_label_en": "Clicks and NavBoost"
     },
     {
       "id": "lastLongestClicks",
@@ -280,9 +401,14 @@
           "url": "https://www.justice.gov/atr/media/1398866/dl"
         }
       ],
+      "lecture_en": "The most important signal of the family: being the last click, the one after which the user stops searching. The operational definition of 'answering the query'.",
+      "action_en": "A page must close the search: answer, proof, price, next step. No cliffhanger.",
+      "mesure": "Aucun équivalent public direct. Test manuel : après lecture, faut-il revenir à Google ? Si oui, ce qui manque est la prochaine section.",
+      "mesure_en": "No direct public equivalent. Manual test: after reading, do you need to go back to Google? If yes, what's missing is the next section.",
       "attribut": "lastLongestClicks",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.QualityNavboostCrapsCrapsData.html",
-      "famille_label": "Clics et NavBoost"
+      "famille_label": "Clics et NavBoost",
+      "famille_label_en": "Clicks and NavBoost"
     },
     {
       "id": "impressions",
@@ -293,9 +419,14 @@
       "doc": "These fields may become legacy fields; we may retire them and use the squashed field (below) instead",
       "lecture": "Clics et impressions sont stockés côte à côte : un ratio est calculable. Les valeurs « squashed » indiquent un écrasement des extrêmes pour limiter la manipulation.",
       "action": "Le CTR par requête dans la Search Console est l'approximation publique la plus proche. L'exploiter.",
+      "lecture_en": "Clicks and impressions are stored side by side: a ratio can be computed. 'Squashed' values suggest extremes are flattened to limit manipulation.",
+      "action_en": "Per-query CTR in Search Console is the closest public approximation. Use it.",
+      "mesure": "Search Console : impressions et CTR par requête.",
+      "mesure_en": "Search Console: impressions and CTR per query.",
       "attribut": "impressions",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.QualityNavboostCrapsCrapsData.html",
-      "famille_label": "Clics et NavBoost"
+      "famille_label": "Clics et NavBoost",
+      "famille_label_en": "Clicks and NavBoost"
     },
     {
       "id": "voterTokenCount",
@@ -306,9 +437,14 @@
       "doc": "The number of distinct voter tokens (a lower bound on the number of distinct users that contributed to the entry)",
       "lecture": "Google compte les utilisateurs distincts derrière les clics. Les bots de CTR qui recyclent peu d'identités ne gonflent pas ce compteur.",
       "action": "Ne pas acheter de « CTR manipulation ». Ce compteur est là pour ça.",
+      "lecture_en": "Google counts distinct users behind clicks. CTR bots recycling few identities do not inflate this counter.",
+      "action_en": "Do not buy 'CTR manipulation'. This counter exists for that.",
+      "mesure": "Aucun équivalent public.",
+      "mesure_en": "No public equivalent.",
       "attribut": "voterTokenCount",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.QualityNavboostCrapsCrapsData.html",
-      "famille_label": "Clics et NavBoost"
+      "famille_label": "Clics et NavBoost",
+      "famille_label_en": "Clicks and NavBoost"
     },
     {
       "id": "unscaledIpPriorBadFraction",
@@ -319,9 +455,14 @@
       "doc": "Used to assign a prior based on IP address. See quality/navboost/craps/craps-ip-prior.h.",
       "lecture": "Un a priori basé sur l'adresse IP pondère les clics. Les fermes de clics sur plages IP connues partent avec un handicap.",
       "action": "Même conclusion : la manipulation de clics est anticipée par le système.",
+      "lecture_en": "An IP-based prior weights clicks. Click farms on known IP ranges start with a handicap.",
+      "action_en": "Same conclusion: click manipulation is anticipated by the system.",
+      "mesure": "Aucun équivalent public.",
+      "mesure_en": "No public equivalent.",
       "attribut": "unscaledIpPriorBadFraction",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.QualityNavboostCrapsCrapsData.html",
-      "famille_label": "Clics et NavBoost"
+      "famille_label": "Clics et NavBoost",
+      "famille_label_en": "Clicks and NavBoost"
     },
     {
       "id": "country",
@@ -338,9 +479,14 @@
           "url": "https://www.justice.gov/atr/media/1398866/dl"
         }
       ],
+      "lecture_en": "Click data is sliced by country (and language, device). Signals from French users do not necessarily serve Quebec results.",
+      "action_en": "Measure performance per country in Search Console. Canada is a market of its own.",
+      "mesure": "Search Console, onglet Pays : clics, impressions, CTR et position par pays.",
+      "mesure_en": "Search Console, Countries tab: clicks, impressions, CTR and position per country.",
       "attribut": "country",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.QualityNavboostCrapsCrapsData.html",
-      "famille_label": "Clics et NavBoost"
+      "famille_label": "Clics et NavBoost",
+      "famille_label_en": "Clicks and NavBoost"
     },
     {
       "id": "device",
@@ -357,9 +503,14 @@
           "url": "https://www.justice.gov/atr/media/1398866/dl"
         }
       ],
+      "lecture_en": "Sliced by device: a page can win on desktop and lose on mobile.",
+      "action_en": "Analyze CTR and positions per device separately.",
+      "mesure": "Search Console, onglet Appareils.",
+      "mesure_en": "Search Console, Devices tab.",
       "attribut": "device",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.QualityNavboostCrapsCrapsData.html",
-      "famille_label": "Clics et NavBoost"
+      "famille_label": "Clics et NavBoost",
+      "famille_label_en": "Clicks and NavBoost"
     },
     {
       "id": "chromeInTotal",
@@ -376,9 +527,14 @@
           "url": "https://en.wikipedia.org/wiki/2024_Google_Search_documentation_leak"
         }
       ],
+      "lecture_en": "Site-level Chrome views appear in quality data. Google had long denied using Chrome for this.",
+      "action_en": "Non-Google traffic (direct, social, email, brand) is not noise: it feeds a site-level signal.",
+      "mesure": "Analytique : part du trafic direct et de marque. Search Console : volume des requêtes de marque.",
+      "mesure_en": "Analytics: share of direct and branded traffic. Search Console: branded query volume.",
       "attribut": "chromeInTotal",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.QualityNsrNsrData.html",
-      "famille_label": "Clics et NavBoost"
+      "famille_label": "Clics et NavBoost",
+      "famille_label_en": "Clicks and NavBoost"
     },
     {
       "id": "pandaDemotion",
@@ -389,9 +545,14 @@
       "doc": "This is the encoding of Panda fields in the proto SiteQualityFeatures",
       "lecture": "Panda n'est pas mort en 2016 : il est encodé dans les signaux de qualité du site.",
       "action": "Désindexer ou fusionner le contenu mince à l'échelle du site, après vérification GSC page par page.",
+      "lecture_en": "Panda did not die in 2016: it is encoded in site quality signals.",
+      "action_en": "Noindex or merge thin content site-wide, after checking each page in Search Console.",
+      "mesure": "Crawler : pages indexables à faible contenu, croisées avec leurs impressions dans la Search Console.",
+      "mesure_en": "Crawler: indexable thin pages, cross-checked with their Search Console impressions.",
       "attribut": "pandaDemotion",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.CompressedQualitySignals.html",
-      "famille_label": "Qualité et démotions"
+      "famille_label": "Qualité et démotions",
+      "famille_label_en": "Quality and demotions"
     },
     {
       "id": "babyPandaV2Demotion",
@@ -402,9 +563,14 @@
       "doc": "New BabyPanda demotion, applied on top of Panda. This is meant to replace |baby_panda_demotion|.",
       "lecture": "Une seconde couche de démotion de qualité s'applique par-dessus Panda.",
       "action": "Même traitement : la qualité moyenne du site compte, pas seulement celle des meilleures pages.",
+      "lecture_en": "A second quality demotion layer applies on top of Panda.",
+      "action_en": "Same treatment: the site's average quality counts, not only its best pages.",
+      "mesure": "Même mesure que pandaDemotion : part des pages faibles dans l'index.",
+      "mesure_en": "Same as pandaDemotion: share of weak pages in the index.",
       "attribut": "babyPandaV2Demotion",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.CompressedQualitySignals.html",
-      "famille_label": "Qualité et démotions"
+      "famille_label": "Qualité et démotions",
+      "famille_label_en": "Quality and demotions"
     },
     {
       "id": "navDemotion",
@@ -415,9 +581,14 @@
       "doc": "nav_demotion: converted from QualityBoost.nav_demoted.boost.",
       "lecture": "Une démotion liée à la navigation. Le nom suggère une mauvaise expérience de navigation ; la doc n'en dit pas plus.",
       "action": "Menu lisible, fil d'Ariane, pas de pages cul-de-sac.",
+      "lecture_en": "A navigation-related demotion. The name suggests poor navigation experience; the doc says no more.",
+      "action_en": "Readable menu, breadcrumbs, no dead-end pages.",
+      "mesure": "Crawler : pages sans lien interne sortant, profondeur de clic supérieure à 3.",
+      "mesure_en": "Crawler: pages without outbound internal links, click depth above 3.",
       "attribut": "navDemotion",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.CompressedQualitySignals.html",
-      "famille_label": "Qualité et démotions"
+      "famille_label": "Qualité et démotions",
+      "famille_label_en": "Quality and demotions"
     },
     {
       "id": "serpDemotion",
@@ -428,9 +599,14 @@
       "doc": "serp demotion: applied in Qstar.",
       "lecture": "Démotion appliquée dans Qstar. Le nom évoque un retour issu du comportement en SERP ; c'est une interprétation.",
       "action": "Croiser avec les signaux de clics : une page boudée en SERP est candidate.",
+      "lecture_en": "Demotion applied in Qstar. The name suggests feedback from SERP behavior; that is an interpretation.",
+      "action_en": "Cross-check with click signals: a page ignored in the SERP is a candidate.",
+      "mesure": "Search Console : pages à fortes impressions et CTR anormalement bas pour leur position.",
+      "mesure_en": "Search Console: high-impression pages with abnormally low CTR for their position.",
       "attribut": "serpDemotion",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.CompressedQualitySignals.html",
-      "famille_label": "Qualité et démotions"
+      "famille_label": "Qualité et démotions",
+      "famille_label_en": "Quality and demotions"
     },
     {
       "id": "exactMatchDomainDemotion",
@@ -441,9 +617,14 @@
       "doc": "Page quality signals converted from fields in proto QualityBoost ... exact_match_domain_demotion",
       "lecture": "Les domaines à mot-clé exact (EMD) ont une démotion dédiée. Le nom de domaine « meilleur-plombier-montreal.com » ne suffit pas, il peut même coûter.",
       "action": "Préférer un nom de marque. Sur un EMD existant : compenser par une vraie marque, des mentions et du contenu solide.",
+      "lecture_en": "Exact-match domains have a dedicated demotion. A keyword domain is not enough and can even cost you.",
+      "action_en": "Prefer a brand name. On an existing EMD: compensate with a real brand, mentions and solid content.",
+      "mesure": "Search Console : volume de requêtes de marque par rapport aux requêtes génériques qui reprennent le nom de domaine.",
+      "mesure_en": "Search Console: branded query volume versus generic queries matching the domain name.",
       "attribut": "exactMatchDomainDemotion",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.CompressedQualitySignals.html",
-      "famille_label": "Qualité et démotions"
+      "famille_label": "Qualité et démotions",
+      "famille_label_en": "Quality and demotions"
     },
     {
       "id": "lowQuality",
@@ -454,9 +635,14 @@
       "doc": "S2V low quality score: converted from quality_nsr.NsrData, applied in Qstar.",
       "lecture": "Score de basse qualité dérivé du NSR, appliqué dans Qstar.",
       "action": "Audit de contenu régulier : pages faibles améliorées, fusionnées ou retirées (avec vérification GSC).",
+      "lecture_en": "Low-quality score derived from NSR, applied in Qstar.",
+      "action_en": "Regular content audit: weak pages improved, merged or removed (after Search Console check).",
+      "mesure": "Search Console : pages indexées sans clic ni impression sur 3 mois.",
+      "mesure_en": "Search Console: indexed pages with no clicks or impressions over 3 months.",
       "attribut": "lowQuality",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.CompressedQualitySignals.html",
-      "famille_label": "Qualité et démotions"
+      "famille_label": "Qualité et démotions",
+      "famille_label_en": "Quality and demotions"
     },
     {
       "id": "scamness",
@@ -467,9 +653,14 @@
       "doc": "Scam model score. Used as one of the web page quality qstar signals. Value range from 0 to 1023.",
       "lecture": "Un modèle d'arnaque note chaque page. Fausses urgences, prix barrés bidon, coordonnées absentes : profil à risque.",
       "action": "Coordonnées complètes, NEQ et adresse visibles, politique de retour claire, pas de faux compte à rebours.",
+      "lecture_en": "A scam model scores every page. Fake urgency, bogus slashed prices, missing contact details: risk profile.",
+      "action_en": "Full contact details, business number and address visible, clear return policy, no fake countdown.",
+      "mesure": "Audit manuel : coordonnées, numéro d'entreprise, politiques, absence de fausses urgences.",
+      "mesure_en": "Manual audit: contact details, business number, policies, no fake urgency.",
       "attribut": "scamness",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.CompressedQualitySignals.html",
-      "famille_label": "Qualité et démotions"
+      "famille_label": "Qualité et démotions",
+      "famille_label_en": "Quality and demotions"
     },
     {
       "id": "clutterScore",
@@ -480,9 +671,14 @@
       "doc": "Delta site-level signal in Q* penalizing sites with a large number of distracting/annoying resources loaded by the site",
       "lecture": "Pop-ups, bannières empilées, scripts publicitaires : le « clutter » est pénalisé au niveau du site.",
       "action": "Compter les éléments intrusifs au chargement mobile. Un seul pop-up, différé, ou aucun.",
+      "lecture_en": "Pop-ups, stacked banners, ad scripts: clutter is penalized at site level.",
+      "action_en": "Count intrusive elements on mobile load. One delayed pop-up, or none.",
+      "mesure": "Test mobile manuel et rapport Core Web Vitals de la Search Console.",
+      "mesure_en": "Manual mobile test and Search Console Core Web Vitals report.",
       "attribut": "clutterScore",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.QualityNsrNsrData.html",
-      "famille_label": "Qualité et démotions"
+      "famille_label": "Qualité et démotions",
+      "famille_label_en": "Quality and demotions"
     },
     {
       "id": "siteQualityStddev",
@@ -493,9 +689,14 @@
       "doc": "Estimate of site's PQ rating stddev--spread of the page-level PQ ratings of a site.",
       "lecture": "Google mesure l'écart de qualité entre les pages d'un site. Un site inégal se voit.",
       "action": "Homogénéiser : mieux vaut 40 pages solides que 40 solides et 300 faibles.",
+      "lecture_en": "Google measures quality spread across a site's pages. An uneven site shows.",
+      "action_en": "Make quality even: 40 solid pages beat 40 solid and 300 weak.",
+      "mesure": "Distribution des clics par page dans la Search Console : beaucoup de pages à zéro clic signale un site inégal.",
+      "mesure_en": "Click distribution per page in Search Console: many zero-click pages signal an uneven site.",
       "attribut": "siteQualityStddev",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.QualityNsrNsrData.html",
-      "famille_label": "Qualité et démotions"
+      "famille_label": "Qualité et démotions",
+      "famille_label_en": "Quality and demotions"
     },
     {
       "id": "tofu",
@@ -506,9 +707,14 @@
       "doc": "Site-level tofu score: site quality predictor based on content.",
       "lecture": "Prédicteur de qualité du site fondé sur le contenu lui-même.",
       "action": "La qualité éditoriale globale se travaille comme un actif de site, pas page par page.",
+      "lecture_en": "A site quality predictor based on the content itself.",
+      "action_en": "Editorial quality is a site-level asset, not page by page.",
+      "mesure": "Aucun équivalent public.",
+      "mesure_en": "No public equivalent.",
       "attribut": "tofu",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.QualityNsrNsrData.html",
-      "famille_label": "Qualité et démotions"
+      "famille_label": "Qualité et démotions",
+      "famille_label_en": "Quality and demotions"
     },
     {
       "id": "contentEffort",
@@ -519,9 +725,14 @@
       "doc": "LLM-based effort estimation for article pages",
       "lecture": "Google estime l'effort investi dans un article avec un LLM. Le contenu générique produit en série, sans donnée propre ni angle, est exactement ce que ce champ peut mesurer.",
       "action": "Mettre dans chaque article ce qui coûte à produire : données propres, captures, tableau, cas réel, avis signé.",
+      "lecture_en": "Google estimates effort invested in an article with an LLM. Generic mass-produced content without own data or angle is exactly what this field can measure.",
+      "action_en": "Put in every article what costs to produce: own data, screenshots, table, real case, signed opinion.",
+      "mesure": "Grille manuelle par article : données propres, captures, tableau, cas réel, avis signé (au moins deux sur cinq).",
+      "mesure_en": "Manual checklist per article: own data, screenshots, table, real case, signed opinion (at least two of five).",
       "attribut": "contentEffort",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.QualityNsrPQData.html",
-      "famille_label": "Contenu et effort"
+      "famille_label": "Contenu et effort",
+      "famille_label_en": "Content and effort"
     },
     {
       "id": "OriginalContentScore",
@@ -532,9 +743,14 @@
       "doc": "Only pages with little content have this field. The actual original content score ranges from 0 to 512.",
       "lecture": "Score d'originalité calculé pour les pages à faible contenu. Page courte et non originale : double peine probable.",
       "action": "Les pages courtes (fiches, catégories) doivent contenir un texte qui n'existe nulle part ailleurs.",
+      "lecture_en": "Originality score computed for thin pages. Short and unoriginal: likely double penalty.",
+      "action_en": "Short pages (product, category) must contain text that exists nowhere else.",
+      "mesure": "Recherche entre guillemets d'une phrase de la page : apparaît-elle ailleurs ?",
+      "mesure_en": "Quoted search of a sentence from the page: does it appear elsewhere?",
       "attribut": "OriginalContentScore",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.PerDocData.html",
-      "famille_label": "Contenu et effort"
+      "famille_label": "Contenu et effort",
+      "famille_label_en": "Content and effort"
     },
     {
       "id": "ugcDiscussionEffortScore",
@@ -545,9 +761,14 @@
       "doc": "UGC page quality signals. (Times 1000 and floored)",
       "lecture": "L'effort des discussions générées par les utilisateurs est noté. Cohérent avec la montée de Reddit et des forums en SERP.",
       "action": "Sur Reddit : des réponses longues, utiles et sourcées. Le one-liner promotionnel ne passe pas.",
+      "lecture_en": "Effort in user-generated discussions is scored. Consistent with the rise of Reddit and forums in SERPs.",
+      "action_en": "On Reddit: long, useful, sourced answers. Promotional one-liners do not pass.",
+      "mesure": "Aucun équivalent public. Indice : votes et réponses obtenus sur les discussions.",
+      "mesure_en": "No public equivalent. Proxy: upvotes and replies on discussions.",
       "attribut": "ugcDiscussionEffortScore",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.CompressedQualitySignals.html",
-      "famille_label": "Contenu et effort"
+      "famille_label": "Contenu et effort",
+      "famille_label_en": "Content and effort"
     },
     {
       "id": "productReviewPUhqPage",
@@ -558,9 +779,14 @@
       "doc": "The possibility of a page being a high quality review page.",
       "lecture": "Les pages d'avis produits ont leurs propres classifieurs (promotion et démotion, page et site).",
       "action": "Pour un comparatif : tests réels, photos propres, critères explicites, inconvénients assumés.",
+      "lecture_en": "Product review pages have their own classifiers (promotion and demotion, page and site).",
+      "action_en": "For a comparison: real tests, own photos, explicit criteria, acknowledged drawbacks.",
+      "mesure": "Search Console : évolution des pages d'avis après les mises à jour Google sur les avis.",
+      "mesure_en": "Search Console: review pages' trend after Google review updates.",
       "attribut": "productReviewPUhqPage",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.CompressedQualitySignals.html",
-      "famille_label": "Contenu et effort"
+      "famille_label": "Contenu et effort",
+      "famille_label_en": "Content and effort"
     },
     {
       "id": "productReviewPDemoteSite",
@@ -571,9 +797,14 @@
       "doc": "Product review demotion/promotion confidences. (Times 1000 and floored)",
       "lecture": "La démotion des avis produits existe aussi au niveau du site entier.",
       "action": "Un site d'affiliation faible plombe l'ensemble du domaine, pas seulement ses pages d'avis.",
+      "lecture_en": "Product review demotion also exists at whole-site level.",
+      "action_en": "A weak affiliate section drags the whole domain, not only its review pages.",
+      "mesure": "Search Console : trafic du site entier comparé à celui de la section avis.",
+      "mesure_en": "Search Console: whole-site traffic compared with the review section.",
       "attribut": "productReviewPDemoteSite",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.CompressedQualitySignals.html",
-      "famille_label": "Contenu et effort"
+      "famille_label": "Contenu et effort",
+      "famille_label_en": "Content and effort"
     },
     {
       "id": "ymylHealthScore",
@@ -584,9 +815,14 @@
       "doc": "Stores scores of ymyl health classifier as defined at go/ymyl-classifier-dd.",
       "lecture": "Le YMYL n'est pas qu'un concept des Quality Rater Guidelines : un classifieur santé note chaque document.",
       "action": "Cliniques et santé : auteur qualifié, révision professionnelle, sources médicales, date de mise à jour.",
+      "lecture_en": "YMYL is not just a Quality Rater Guidelines concept: a health classifier scores every document.",
+      "action_en": "Clinics and health: qualified author, professional review, medical sources, update date.",
+      "mesure": "Audit manuel : auteur qualifié, révision, sources, date visibles.",
+      "mesure_en": "Manual audit: qualified author, review, sources, visible date.",
       "attribut": "ymylHealthScore",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.PerDocData.html",
-      "famille_label": "Contenu et effort"
+      "famille_label": "Contenu et effort",
+      "famille_label_en": "Content and effort"
     },
     {
       "id": "ymylNewsScore",
@@ -597,9 +833,14 @@
       "doc": "Stores scores of ymyl news classifier as defined at go/ymyl-classifier-dd.",
       "lecture": "Classifieur YMYL dédié à l'actualité.",
       "action": "Médias : signature, date, sources, correctifs visibles.",
+      "lecture_en": "A YMYL classifier dedicated to news.",
+      "action_en": "Media: byline, date, sources, visible corrections.",
+      "mesure": "Audit manuel : signature, date, sources, politique de correction.",
+      "mesure_en": "Manual audit: byline, date, sources, corrections policy.",
       "attribut": "ymylNewsScore",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.PerDocData.html",
-      "famille_label": "Contenu et effort"
+      "famille_label": "Contenu et effort",
+      "famille_label_en": "Content and effort"
     },
     {
       "id": "commercialScore",
@@ -610,9 +851,14 @@
       "doc": "A measure of commerciality of the document Score > 0 indicates document is commercial (i.e. sells something)",
       "lecture": "Chaque page est classée commerciale ou non. Une page informative trop vendeuse peut sortir du lot informationnel.",
       "action": "Séparer l'intention : guides informatifs d'un côté, pages de vente de l'autre, reliés par le maillage.",
+      "lecture_en": "Every page is classified commercial or not. An informational page that is too salesy can drop out of the informational set.",
+      "action_en": "Separate intent: informational guides on one side, sales pages on the other, linked by internal linking.",
+      "mesure": "Search Console : requêtes informationnelles (comment, pourquoi) qui atterrissent sur des pages de vente.",
+      "mesure_en": "Search Console: informational queries (how, why) landing on sales pages.",
       "attribut": "commercialScore",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.PerDocData.html",
-      "famille_label": "Contenu et effort"
+      "famille_label": "Contenu et effort",
+      "famille_label_en": "Content and effort"
     },
     {
       "id": "chard",
@@ -623,9 +869,14 @@
       "doc": "URL-level chard prediction (encoded as an int).",
       "lecture": "Prédiction de qualité au niveau de l'URL. La doc ne détaille pas le modèle.",
       "action": "Rien d'actionnable directement ; à suivre dans les futures analyses.",
+      "lecture_en": "URL-level quality prediction. The doc does not detail the model.",
+      "action_en": "Nothing directly actionable; to follow in future analyses.",
+      "mesure": "Aucun équivalent public.",
+      "mesure_en": "No public equivalent.",
       "attribut": "chard",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.QualityNsrPQData.html",
-      "famille_label": "Contenu et effort"
+      "famille_label": "Contenu et effort",
+      "famille_label_en": "Content and effort"
     },
     {
       "id": "siteFocusScore",
@@ -636,9 +887,14 @@
       "doc": "Number denoting how much a site is focused on one topic.",
       "lecture": "Google mesure à quel point un site est concentré sur un sujet. L'agence qui parle de tout ne l'est pas. C'est l'argument technique de la spécialisation.",
       "action": "Définir le sujet central du site et couper ou isoler ce qui s'en éloigne.",
+      "lecture_en": "Google measures how focused a site is on one topic. An agency that talks about everything is not. The technical case for specialization.",
+      "action_en": "Define the site's core topic and cut or isolate what drifts away.",
+      "mesure": "Search Console : part des clics venant de requêtes liées au sujet central.",
+      "mesure_en": "Search Console: share of clicks from queries tied to the core topic.",
       "attribut": "siteFocusScore",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.QualityAuthorityTopicEmbeddingsVersionedItem.html",
-      "famille_label": "Focus thématique et embeddings"
+      "famille_label": "Focus thématique et embeddings",
+      "famille_label_en": "Topical focus and embeddings"
     },
     {
       "id": "siteRadius",
@@ -649,9 +905,14 @@
       "doc": "The measure of how far page_embeddings deviate from the site_embedding.",
       "lecture": "Distance entre chaque page et le « centre » sémantique du site. L'article hors sujet pour attraper du trafic s'éloigne du rayon.",
       "action": "Avant de publier : la page renforce-t-elle le sujet du site ou l'étire-t-elle ?",
+      "lecture_en": "Distance between each page and the site's semantic center. Off-topic articles written for traffic drift outside the radius.",
+      "action_en": "Before publishing: does the page strengthen the site's topic or stretch it?",
+      "mesure": "Search Console : pages dont les requêtes n'ont aucun lien avec le sujet du site.",
+      "mesure_en": "Search Console: pages whose queries have nothing to do with the site's topic.",
       "attribut": "siteRadius",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.QualityAuthorityTopicEmbeddingsVersionedItem.html",
-      "famille_label": "Focus thématique et embeddings"
+      "famille_label": "Focus thématique et embeddings",
+      "famille_label_en": "Topical focus and embeddings"
     },
     {
       "id": "siteEmbedding",
@@ -662,9 +923,14 @@
       "doc": "Compressed site/page embeddings.",
       "lecture": "Le site entier est représenté par un vecteur. Le SEO sémantique n'est pas une métaphore.",
       "action": "Cartographier les clusters de contenu et combler les trous du sujet central.",
+      "lecture_en": "The whole site is represented by a vector. Semantic SEO is not a metaphor.",
+      "action_en": "Map content clusters and fill gaps in the core topic.",
+      "mesure": "Cartographie des requêtes de la Search Console par thème.",
+      "mesure_en": "Search Console query map by theme.",
       "attribut": "siteEmbedding",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.QualityAuthorityTopicEmbeddingsVersionedItem.html",
-      "famille_label": "Focus thématique et embeddings"
+      "famille_label": "Focus thématique et embeddings",
+      "famille_label_en": "Topical focus and embeddings"
     },
     {
       "id": "titlematchScore",
@@ -675,9 +941,14 @@
       "doc": "Titlematch score of the site, a signal that tells how well titles are matching user queries.",
       "lecture": "Un score de site mesure à quel point les titres correspondent aux requêtes réelles. Les titres « créatifs » qui ne reprennent pas les mots des internautes coûtent.",
       "action": "Réécrire les balises title à partir des requêtes réelles de la Search Console.",
+      "lecture_en": "A site-level score measures how well titles match real queries. 'Creative' titles that skip users' words cost you.",
+      "action_en": "Rewrite title tags from real Search Console queries.",
+      "mesure": "Search Console, filtre par page : comparer les requêtes principales et la balise title.",
+      "mesure_en": "Search Console, filter by page: compare top queries with the title tag.",
       "attribut": "titlematchScore",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.QualityNsrNsrData.html",
-      "famille_label": "Focus thématique et embeddings"
+      "famille_label": "Focus thématique et embeddings",
+      "famille_label_en": "Topical focus and embeddings"
     },
     {
       "id": "hostAge",
@@ -688,9 +959,14 @@
       "doc": "The earliest firstseen date of all pages in this host/domain. These data are used in twiddler to sandbox fresh spam in serving time.",
       "lecture": "La sandbox existe, et c'est écrit en toutes lettres : l'âge du host sert à « sandboxer » le spam frais.",
       "action": "Nouveau domaine : prévoir des mois de montée, garder un rythme naturel, éviter les pics de liens.",
+      "lecture_en": "The sandbox exists, written in plain words: host age is used to 'sandbox' fresh spam.",
+      "action_en": "New domain: expect months of ramp-up, keep a natural pace, avoid link spikes.",
+      "mesure": "Date de premier enregistrement du domaine et courbe d'impressions des premiers mois dans la Search Console.",
+      "mesure_en": "Domain first registration date and the impression curve of the first months in Search Console.",
       "attribut": "hostAge",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.PerDocData.html",
-      "famille_label": "Âge, dates et fraîcheur"
+      "famille_label": "Âge, dates et fraîcheur",
+      "famille_label_en": "Age, dates and freshness"
     },
     {
       "id": "domainAge",
@@ -701,9 +977,14 @@
       "doc": "16-bit",
       "lecture": "L'âge du domaine est stocké, en plus de hostAge.",
       "action": "Ne pas changer de domaine à la légère lors d'une refonte.",
+      "lecture_en": "Domain age is stored in addition to hostAge.",
+      "action_en": "Do not change domain lightly during a redesign.",
+      "mesure": "Date d'enregistrement du domaine (WHOIS).",
+      "mesure_en": "Domain registration date (WHOIS).",
       "attribut": "domainAge",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.PerDocData.html",
-      "famille_label": "Âge, dates et fraîcheur"
+      "famille_label": "Âge, dates et fraîcheur",
+      "famille_label_en": "Age, dates and freshness"
     },
     {
       "id": "registrationinfo",
@@ -714,9 +995,14 @@
       "doc": "Information about the most recent creation and expiration of this domain.",
       "lecture": "Les dates de création et d'expiration du domaine sont connues. Le domaine expiré racheté pour son jus a un historique visible.",
       "action": "Méfiance sur les domaines expirés : leur passé est dans les données.",
+      "lecture_en": "Domain creation and expiration dates are known. An expired domain bought for its juice has a visible history.",
+      "action_en": "Be wary of expired domains: their past is in the data.",
+      "mesure": "Historique WHOIS et archives du domaine avant rachat.",
+      "mesure_en": "WHOIS history and domain archives before purchase.",
       "attribut": "registrationinfo",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.CompositeDoc.html",
-      "famille_label": "Âge, dates et fraîcheur"
+      "famille_label": "Âge, dates et fraîcheur",
+      "famille_label_en": "Age, dates and freshness"
     },
     {
       "id": "semanticDate",
@@ -727,9 +1013,14 @@
       "doc": "estimated date of the content of a document based on the contents of the document (via parsing), anchors and related documents.",
       "lecture": "Google estime la date réelle du contenu à partir du texte, des ancres et des documents liés. Changer la date affichée sans toucher le contenu ne trompe pas ce calcul.",
       "action": "Une mise à jour doit être réelle : données, exemples et sections modifiés, pas seulement la date.",
+      "lecture_en": "Google estimates the content's real date from text, anchors and related documents. Changing the displayed date without touching content does not fool it.",
+      "action_en": "An update must be real: data, examples and sections changed, not just the date.",
+      "mesure": "Comparer la date affichée et ce qui a réellement changé dans la page.",
+      "mesure_en": "Compare the displayed date with what actually changed on the page.",
       "attribut": "semanticDate",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.PerDocData.html",
-      "famille_label": "Âge, dates et fraîcheur"
+      "famille_label": "Âge, dates et fraîcheur",
+      "famille_label_en": "Age, dates and freshness"
     },
     {
       "id": "bylineDate",
@@ -740,9 +1031,14 @@
       "doc": "Document's byline date, if available: this is the date that will be shown in the snippets in web search results.",
       "lecture": "La date de signature affichée sert directement au snippet.",
       "action": "Date visible, cohérente avec datePublished et dateModified du schema.",
+      "lecture_en": "The displayed byline date feeds the snippet directly.",
+      "action_en": "Visible date, consistent with datePublished and dateModified in schema.",
+      "mesure": "Date affichée dans les résultats Google comparée à la date visible et au balisage.",
+      "mesure_en": "Date shown in Google results compared with the visible date and markup.",
       "attribut": "bylineDate",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.NlpSaftDocument.html",
-      "famille_label": "Âge, dates et fraîcheur"
+      "famille_label": "Âge, dates et fraîcheur",
+      "famille_label_en": "Age, dates and freshness"
     },
     {
       "id": "lastSignificantUpdate",
@@ -753,9 +1049,14 @@
       "doc": "Contains a date used for the \"Date Last Modified\" toolbelt restrict mode.",
       "lecture": "Google distingue une « mise à jour significative » d'une retouche.",
       "action": "Regrouper les retouches en vraies mises à jour substantielles.",
+      "lecture_en": "Google distinguishes a 'significant update' from a touch-up.",
+      "action_en": "Group touch-ups into real substantial updates.",
+      "mesure": "Journal des mises à jour éditoriales par page.",
+      "mesure_en": "Editorial update log per page.",
       "attribut": "lastSignificantUpdate",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.CompositeDocQualitySignals.html",
-      "famille_label": "Âge, dates et fraîcheur"
+      "famille_label": "Âge, dates et fraîcheur",
+      "famille_label_en": "Age, dates and freshness"
     },
     {
       "id": "isAuthor",
@@ -766,9 +1067,14 @@
       "doc": "True if the entity is the author of the document.",
       "lecture": "L'auteur est reconnu comme entité du graphe, relié au document.",
       "action": "Auteurs réels, page auteur, sameAs vers LinkedIn et les profils publics, schema Person.",
+      "lecture_en": "The author is recognized as a graph entity, linked to the document.",
+      "action_en": "Real authors, author page, sameAs to LinkedIn and public profiles, Person schema.",
+      "mesure": "Test de résultats enrichis : balisage Person et page auteur détectés.",
+      "mesure_en": "Rich Results Test: Person markup and author page detected.",
       "attribut": "isAuthor",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.RepositoryWebrefDetailedEntityScores.html",
-      "famille_label": "Entités et auteurs"
+      "famille_label": "Entités et auteurs",
+      "famille_label_en": "Entities and authors"
     },
     {
       "id": "authorObfuscatedGaiaStr",
@@ -779,9 +1085,14 @@
       "doc": "(liste d'identifiants obfusqués)",
       "lecture": "Le nom indique des identifiants d'auteurs (Gaia = comptes Google) liés au document. Interprétation fondée sur le nom.",
       "action": "Cohérence d'identité de l'auteur partout où il publie.",
+      "lecture_en": "The name points to author identifiers (Gaia = Google accounts) linked to the document. Interpretation based on the name.",
+      "action_en": "Keep the author's identity consistent wherever they publish.",
+      "mesure": "Aucun équivalent public.",
+      "mesure_en": "No public equivalent.",
       "attribut": "authorObfuscatedGaiaStr",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.PerDocData.html",
-      "famille_label": "Entités et auteurs"
+      "famille_label": "Entités et auteurs",
+      "famille_label_en": "Entities and authors"
     },
     {
       "id": "RepositoryWebrefEntityJoin.cdoc",
@@ -792,9 +1103,14 @@
       "doc": "This field contains reference pages for this entity. A reference page is a page that is highly topical for this entity.",
       "lecture": "Chaque entité a ses pages de référence. Être la page de référence d'une entité (sa marque, son service) est l'objectif.",
       "action": "Une page « À propos » et des pages services qui décrivent l'entité sans ambiguïté, plus Wikidata si possible.",
+      "lecture_en": "Each entity has reference pages. Being the reference page for an entity (your brand, your service) is the goal.",
+      "action_en": "An About page and service pages that describe the entity unambiguously, plus Wikidata if possible.",
+      "mesure": "Recherche du nom de marque : panneau de connaissances présent, page du site en premier résultat.",
+      "mesure_en": "Brand name search: knowledge panel present, site page ranking first.",
       "attribut": "cdoc",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.RepositoryWebrefEntityJoin.html",
-      "famille_label": "Entités et auteurs"
+      "famille_label": "Entités et auteurs",
+      "famille_label_en": "Entities and authors"
     },
     {
       "id": "VideoContentSearchVideoAnchor.anchorScore",
@@ -805,9 +1121,14 @@
       "doc": "The score indicating anchor confidence.",
       "lecture": "Les « moments clés » d'une vidéo sont des ancres notées une par une.",
       "action": "Chapitres YouTube explicites, horodatés, avec des libellés qui reprennent les requêtes.",
+      "lecture_en": "A video's 'key moments' are anchors scored one by one.",
+      "action_en": "Explicit timestamped YouTube chapters, with labels that match queries.",
+      "mesure": "Résultats Google de la vidéo : moments clés affichés ou non.",
+      "mesure_en": "Google results for the video: key moments shown or not.",
       "attribut": "anchorScore",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.VideoContentSearchVideoAnchor.html",
-      "famille_label": "Vidéo et ancres temporelles"
+      "famille_label": "Vidéo et ancres temporelles",
+      "famille_label_en": "Video and timed anchors"
     },
     {
       "id": "VideoContentSearchVideoAnchor.labelScore",
@@ -818,9 +1139,14 @@
       "doc": "The score indicating label confidence.",
       "lecture": "Le libellé de chaque chapitre a son propre score de confiance.",
       "action": "Des libellés de chapitre courts et descriptifs, pas « Partie 2 ».",
+      "lecture_en": "Each chapter label has its own confidence score.",
+      "action_en": "Short descriptive chapter labels, not 'Part 2'.",
+      "mesure": "Moments clés affichés dans Google : libellés repris tels quels ou réécrits.",
+      "mesure_en": "Key moments in Google: labels kept as written or rewritten.",
       "attribut": "labelScore",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.VideoContentSearchVideoAnchor.html",
-      "famille_label": "Vidéo et ancres temporelles"
+      "famille_label": "Vidéo et ancres temporelles",
+      "famille_label_en": "Video and timed anchors"
     },
     {
       "id": "VideoContentSearchVideoAnchor.contextText",
@@ -831,9 +1157,14 @@
       "doc": "Context text from ASR of long duration, used for longT5 models.",
       "lecture": "La transcription automatique (ASR) alimente des modèles de langage. Ce qui est dit dans la vidéo est indexé.",
       "action": "Prononcer les termes clés clairement. Fournir des sous-titres propres.",
+      "lecture_en": "Automatic transcription (ASR) feeds language models. What is said in the video is indexed.",
+      "action_en": "Pronounce key terms clearly. Provide clean captions.",
+      "mesure": "Transcription automatique YouTube : termes clés correctement reconnus.",
+      "mesure_en": "YouTube auto-transcript: key terms correctly recognized.",
       "attribut": "contextText",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.VideoContentSearchVideoAnchor.html",
-      "famille_label": "Vidéo et ancres temporelles"
+      "famille_label": "Vidéo et ancres temporelles",
+      "famille_label_en": "Video and timed anchors"
     },
     {
       "id": "VideoContentSearchVideoAnchors.score",
@@ -844,9 +1175,14 @@
       "doc": "The quality of the anchor set.",
       "lecture": "L'ensemble des chapitres est aussi noté globalement.",
       "action": "Un découpage complet et cohérent plutôt que deux chapitres isolés.",
+      "lecture_en": "The whole chapter set is also scored.",
+      "action_en": "A complete, consistent breakdown rather than two isolated chapters.",
+      "mesure": "Nombre de moments clés affichés par rapport aux chapitres déclarés.",
+      "mesure_en": "Number of key moments shown versus declared chapters.",
       "attribut": "score",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.VideoContentSearchVideoAnchors.html",
-      "famille_label": "Vidéo et ancres temporelles"
+      "famille_label": "Vidéo et ancres temporelles",
+      "famille_label_en": "Video and timed anchors"
     },
     {
       "id": "VideoContentSearchVideoAnchors.videoIntroduction",
@@ -857,9 +1193,14 @@
       "doc": "Information about the video's introduction segment.",
       "lecture": "Le segment d'introduction est identifié à part.",
       "action": "Intro courte. La réponse doit arriver vite.",
+      "lecture_en": "The introduction segment is identified separately.",
+      "action_en": "Short intro. The answer must come fast.",
+      "mesure": "YouTube Studio : rétention d'audience sur les 30 premières secondes.",
+      "mesure_en": "YouTube Studio: audience retention over the first 30 seconds.",
       "attribut": "videoIntroduction",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.VideoContentSearchVideoAnchors.html",
-      "famille_label": "Vidéo et ancres temporelles"
+      "famille_label": "Vidéo et ancres temporelles",
+      "famille_label_en": "Video and timed anchors"
     },
     {
       "id": "AbuseiamVerdict.region",
@@ -870,9 +1211,14 @@
       "doc": "The regions in which this verdict should be enforced.",
       "lecture": "Les verdicts d'abus peuvent être appliqués par région. Un contenu peut être visible ici et filtré ailleurs.",
       "action": "Contenus sensibles ou réglementés : vérifier la visibilité par pays.",
+      "lecture_en": "Abuse verdicts can be enforced per region. Content can be visible here and filtered elsewhere.",
+      "action_en": "Sensitive or regulated content: check visibility per country.",
+      "mesure": "Search Console, onglet Pays : chute brutale dans un seul pays.",
+      "mesure_en": "Search Console, Countries tab: sudden drop in a single country.",
       "attribut": "region",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.AbuseiamVerdict.html",
-      "famille_label": "Abus, restrictions et verdicts"
+      "famille_label": "Abus, restrictions et verdicts",
+      "famille_label_en": "Abuse, restrictions and verdicts"
     },
     {
       "id": "AbuseiamVerdict.durationMins",
@@ -883,9 +1229,14 @@
       "doc": "Time duration (in minutes) of the verdict.",
       "lecture": "Certains verdicts sont temporaires.",
       "action": "Après un nettoyage (piratage, spam), documenter la date et suivre la reprise.",
+      "lecture_en": "Some verdicts are temporary.",
+      "action_en": "After a cleanup (hack, spam), document the date and track recovery.",
+      "mesure": "Search Console : rapports Actions manuelles et Problèmes de sécurité, puis courbe de reprise.",
+      "mesure_en": "Search Console: Manual actions and Security issues reports, then the recovery curve.",
       "attribut": "durationMins",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.AbuseiamVerdict.html",
-      "famille_label": "Abus, restrictions et verdicts"
+      "famille_label": "Abus, restrictions et verdicts",
+      "famille_label_en": "Abuse, restrictions and verdicts"
     },
     {
       "id": "AbuseiamVerdict.isLegalIssued",
@@ -896,9 +1247,14 @@
       "doc": "Is this verdict issued by legal?",
       "lecture": "Les verdicts d'origine juridique (retraits DMCA, décisions) sont distingués.",
       "action": "Gestion d'e-réputation : connaître les voies légales de retrait et leur trace.",
+      "lecture_en": "Verdicts of legal origin (DMCA takedowns, rulings) are distinguished.",
+      "action_en": "Online reputation work: know the legal removal routes and their trace.",
+      "mesure": "Base Lumen : demandes de retrait visant le domaine.",
+      "mesure_en": "Lumen database: takedown requests targeting the domain.",
       "attribut": "isLegalIssued",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.AbuseiamVerdict.html",
-      "famille_label": "Abus, restrictions et verdicts"
+      "famille_label": "Abus, restrictions et verdicts",
+      "famille_label_en": "Abuse, restrictions and verdicts"
     },
     {
       "id": "AbuseiamAgeRestriction.ageYears",
@@ -909,9 +1265,14 @@
       "doc": "This restriction applies if the user is between [min_age_years, age_years) years old.",
       "lecture": "Restrictions par tranche d'âge.",
       "action": "Sites de produits pour adultes : s'attendre à une visibilité filtrée pour une partie de l'audience.",
+      "lecture_en": "Restrictions by age range.",
+      "action_en": "Adult product sites: expect filtered visibility for part of the audience.",
+      "mesure": "Aucun équivalent public direct. Indice : écart d'impressions avec SafeSearch activé ou non.",
+      "mesure_en": "No direct public equivalent. Proxy: impression gap with SafeSearch on or off.",
       "attribut": "ageYears",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.AbuseiamAgeRestriction.html",
-      "famille_label": "Abus, restrictions et verdicts"
+      "famille_label": "Abus, restrictions et verdicts",
+      "famille_label_en": "Abuse, restrictions and verdicts"
     },
     {
       "id": "scaledSelectionTierRank",
@@ -922,9 +1283,14 @@
       "doc": "Selection tier rank is a language normalized score ranging from 0-32767 over the serving tier (Base, Zeppelins, Landfills)",
       "lecture": "L'index a des étages : Base, Zeppelins, Landfills. Littéralement, une décharge. Une page peut être indexée et pourtant reléguée.",
       "action": "« Indexée » ne veut pas dire « éligible ». Suivre les impressions réelles par page, pas seulement le statut d'indexation.",
+      "lecture_en": "The index has floors: Base, Zeppelins, Landfills. Literally, a landfill. A page can be indexed and still relegated.",
+      "action_en": "'Indexed' does not mean 'eligible'. Track real impressions per page, not just index status.",
+      "mesure": "Search Console : pages indexées avec zéro impression sur 3 mois.",
+      "mesure_en": "Search Console: indexed pages with zero impressions over 3 months.",
       "attribut": "scaledSelectionTierRank",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.PerDocData.html",
-      "famille_label": "Index et snippets"
+      "famille_label": "Index et snippets",
+      "famille_label_en": "Index and snippets"
     },
     {
       "id": "leadingtext",
@@ -935,31 +1301,41 @@
       "doc": "Leading text information generated by google3/quality/snippets/leadingtext/leadingtext-detector.cc",
       "lecture": "Un détecteur repère le texte d'ouverture de la page pour les snippets.",
       "action": "Le premier paragraphe doit pouvoir servir d'extrait tel quel : il répond.",
+      "lecture_en": "A detector picks the page's opening text for snippets.",
+      "action_en": "The first paragraph must work as a snippet as-is: it answers.",
+      "mesure": "Comparer l'extrait affiché dans Google et le premier paragraphe de la page.",
+      "mesure_en": "Compare the snippet shown in Google with the page's first paragraph.",
       "attribut": "leadingtext",
       "url": "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.DocProperties.html",
-      "famille_label": "Index et snippets"
+      "famille_label": "Index et snippets",
+      "famille_label_en": "Index and snippets"
     }
   ],
   "mythes": [
     {
       "nom": "bounceRate",
-      "verdict": "Absent de la doc v0.4.0. Le taux de rebond GA n'apparaît pas ; les signaux de clics sont dans NavBoost (goodClicks, badClicks, lastLongestClicks)."
+      "verdict": "Absent de la doc v0.4.0. Le taux de rebond GA n'apparaît pas ; les signaux de clics sont dans NavBoost (goodClicks, badClicks, lastLongestClicks).",
+      "verdict_en": "Not in the v0.4.0 doc. Google Analytics bounce rate does not appear; click signals live in NavBoost (goodClicks, badClicks, lastLongestClicks)."
     },
     {
       "nom": "dwellTime",
-      "verdict": "Absent. Le concept le plus proche documenté est lastLongestClicks."
+      "verdict": "Absent. Le concept le plus proche documenté est lastLongestClicks.",
+      "verdict_en": "Not there. The closest documented concept is lastLongestClicks."
     },
     {
       "nom": "domainAuthority",
-      "verdict": "Absent sous ce nom. L'équivalent interne s'appelle siteAuthority et n'a rien à voir avec le DA de Moz."
+      "verdict": "Absent sous ce nom. L'équivalent interne s'appelle siteAuthority et n'a rien à voir avec le DA de Moz.",
+      "verdict_en": "Not under this name. The internal equivalent is siteAuthority and has nothing to do with Moz DA."
     },
     {
       "nom": "timeOnPage / sessionDuration",
-      "verdict": "Absents."
+      "verdict": "Absents.",
+      "verdict_en": "Not there."
     },
     {
       "nom": "keywordStuffingScore / gibberishScore",
-      "verdict": "Absents sous ces noms, même si le bourrage de mots-clés reste traité ailleurs."
+      "verdict": "Absents sous ces noms, même si le bourrage de mots-clés reste traité ailleurs.",
+      "verdict_en": "Not under these names, even if keyword stuffing is still handled elsewhere."
     }
   ]
 }
