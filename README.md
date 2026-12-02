@@ -12,6 +12,7 @@
 [![Vérifié](https://img.shields.io/badge/v%C3%A9rifi%C3%A9-doc%20v0.4.0-000000?style=flat-square)](https://google-api-content-warehouse.hexdocs.pm/0.4.0/api-reference.html)
 [![Licence](https://img.shields.io/badge/licence-CC%20BY%204.0-000000?style=flat-square)](LICENSE)
 [![Lang](https://img.shields.io/badge/lang-FR%20%7C%20EN-000000?style=flat-square)](#english)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24734663.svg)](https://doi.org/10.5281/zenodo.24734663)
 
 **[Explorer l'atlas en ligne](https://blackcat-seo.github.io/leak-atlas/)** · [Checklist d'audit en 25 points](CHECKLIST.md) · [Atlas complet](ATLAS.md) · [Full atlas (EN)](ATLAS.en.md) · [JSON](atlas/atlas.json) · [English](#english)
 
@@ -131,8 +132,10 @@ Une erreur, un attribut à ajouter, une meilleure lecture ? Ouvrez une issue ave
 
 ```text
 BlackCatSEO (2026). leak-atlas : l'atlas vérifié du leak GoogleApi.ContentWarehouse.V1.
-https://github.com/blackcat-seo/leak-atlas
+https://doi.org/10.5281/zenodo.24734663
 ```
+
+DOI permanent archivé sur [Zenodo](https://doi.org/10.5281/zenodo.24734663) (CERN). Le bouton « Cite this repository » de GitHub donne aussi les formats APA et BibTeX.
 
 Licence [CC BY 4.0](LICENSE) : réutilisation libre, y compris commerciale, avec attribution à BlackCatSEO et lien vers ce dépôt.
 

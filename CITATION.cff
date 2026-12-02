@@ -5,6 +5,7 @@ type: dataset
 authors:
   - name: "BlackCatSEO"
     website: "https://blackcatseo.ca/"
+doi: "10.5281/zenodo.24734663"
 repository-code: "https://github.com/blackcat-seo/leak-atlas"
 url: "https://blackcatseo.ca/category/leaks/"
 license: CC-BY-4.0
