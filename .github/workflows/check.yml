@@ -13,4 +13,4 @@ jobs:
       - name: ATLAS.md à jour
         run: |
           python scripts/atlas.py build
-          git diff --exit-code ATLAS.md atlas/atlas.json
+          git diff --exit-code ATLAS.md ATLAS.en.md atlas/atlas.json docs/index.html
