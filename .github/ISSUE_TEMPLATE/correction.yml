@@ -1,0 +1,17 @@
+name: Correction
+description: Signaler une erreur dans une entrée de l'atlas
+title: "[correction] "
+labels: ["correction"]
+body:
+  - type: input
+    id: attribut
+    attributes:
+      label: Attribut concerné
+    validations:
+      required: true
+  - type: textarea
+    id: erreur
+    attributes:
+      label: Ce qui est faux et la source qui le montre
+    validations:
+      required: true

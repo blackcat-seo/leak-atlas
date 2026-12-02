@@ -1,0 +1,30 @@
+name: Nouvel attribut
+description: Proposer un attribut du leak à ajouter à l'atlas
+title: "[attribut] "
+labels: ["nouvel attribut"]
+body:
+  - type: input
+    id: attribut
+    attributes:
+      label: Nom exact de l'attribut
+      placeholder: siteAuthority
+    validations:
+      required: true
+  - type: input
+    id: module
+    attributes:
+      label: Module
+      placeholder: CompressedQualitySignals
+    validations:
+      required: true
+  - type: input
+    id: lien
+    attributes:
+      label: Lien vers la page du module (doc v0.4.0)
+      placeholder: https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.CompressedQualitySignals.html
+    validations:
+      required: true
+  - type: textarea
+    id: lecture
+    attributes:
+      label: Votre lecture et l'action en SEO (optionnel)

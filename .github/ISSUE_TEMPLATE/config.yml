@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Discussions
+    url: https://github.com/blackcat-seo/leak-atlas/discussions
+    about: Débattre d'une lecture ou poser une question
+  - name: BlackCatSEO
+    url: https://blackcatseo.ca/
+    about: Audit SEO / GEO appliqué à votre site
