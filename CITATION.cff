@@ -3,9 +3,7 @@ message: "Si vous citez cet atlas, merci de le référencer ainsi."
 title: "leak-atlas : l'atlas vérifié du leak GoogleApi.ContentWarehouse.V1"
 type: dataset
 authors:
-  - family-names: Pasquereau
-    given-names: Antonin
-    affiliation: "BlackCatSEO"
+  - name: "BlackCatSEO"
     website: "https://blackcatseo.ca/"
 repository-code: "https://github.com/blackcat-seo/leak-atlas"
 url: "https://blackcatseo.ca/category/leaks/"
