@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>leak-atlas - l'atlas vérifié du leak Google | BlackCatSEO</title>
-<meta name="description" content="69 attributs du leak GoogleApi.ContentWarehouse.V1 vérifiés un par un : ce que dit la doc, ce qu'on en lit, ce qu'on en fait en SEO. Par BlackCatSEO, Montréal.">
+<meta name="description" content="71 attributs du leak GoogleApi.ContentWarehouse.V1 vérifiés un par un : ce que dit la doc, ce qu'on en lit, ce qu'on en fait en SEO. Par BlackCatSEO, Montréal.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="leak-atlas - le leak Google, vérifié attribut par attribut">
-<meta property="og:description" content="69 attributs vérifiés dans la doc v0.4.0. Zéro valeur inventée. Ce que dit la doc, ce qu'on en lit, ce qu'on en fait.">
+<meta property="og:description" content="71 attributs vérifiés dans la doc v0.4.0. Zéro valeur inventée. Ce que dit la doc, ce qu'on en lit, ce qu'on en fait.">
 <meta property="og:image" content="https://blackcat-seo.github.io/leak-atlas/social.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://blackcat-seo.github.io/leak-atlas/">
@@ -42,7 +42,9 @@ h1 span{color:var(--eye)}
 .chip[aria-pressed="true"]{border-color:var(--eye);color:var(--eye);background:#1d1a0c}
 .chip i{font-style:normal;opacity:.7;margin-left:4px}
 main{padding:6px 0 60px}
-.count{font:13px var(--mono);color:var(--mute);margin:0 0 14px}
+.count{font:13px var(--mono);color:var(--mute);margin:0 0 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.count button{font:13px var(--mono);background:var(--panel);border:1px solid var(--line);color:var(--mute);padding:4px 10px;border-radius:6px;cursor:pointer}
+.count button:hover{border-color:var(--eye);color:var(--eye)}
 .grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 18px 14px;scroll-margin-top:90px}
 .card:target,.card.hl{border-color:var(--eye);box-shadow:0 0 0 1px var(--eye) inset}
@@ -109,7 +111,7 @@ footer pre b{color:var(--eye)}
 <main class="wrap">
   <div class="chips" id="fams" role="group" aria-label="Familles"></div>
   <div class="chips" id="usage" role="group" aria-label="Niveau de preuve" style="margin-bottom:16px"></div>
-  <p class="count" id="count"></p>
+  <div class="count"><span id="count"></span><button type="button" id="csv"></button></div>
   <div class="grid" id="list"></div>
 
   <section class="myths" id="mythes">
@@ -154,7 +156,7 @@ const I18N = {
         ph:'sandbox, clics, ancres, siteAuthority...', none:'-> 0 résultat. Peut-être un mythe ? Voir plus bas.',
         mythsub:'Noms souvent cités comme « issus du leak » et introuvables dans la doc v0.4.0.',
         limits:"<b style='color:var(--txt)'>Limites.</b> Exister dans la doc ne veut pas dire peser dans le classement : aucun poids n'y figure. La doc date de 2024. Google a confirmé l'authenticité des documents tout en appelant à la prudence dans leur interprétation. La ligne « Lecture » est une interprétation de praticien, pas une preuve. « Mesurer » donne le signal public le plus proche : une approximation.",
-        switch:'EN', of:' / ' },
+        switch:'EN', of:' / ', csv:'$ export --csv', csvok:'CSV téléchargé' },
   en: { tagline: "The <code>GoogleApi.ContentWarehouse.V1</code> leak, verified attribute by attribute. What the doc says, how we read it, what we do with it. Zero invented values.",
         attrs:' attributes', fams:' families', expl:' with described usage', checked:'checked against ', doc:'the v', all:'all',
         u1:'usage described in the doc', u2:'field named only', lecture:'BlackCat reading', action:'In practice', mesure:'Measure',
@@ -162,13 +164,14 @@ const I18N = {
         ph:'sandbox, clicks, anchors, siteAuthority...', none:'-> 0 results. Maybe a myth? See below.',
         mythsub:'Names often cited as "from the leak" that cannot be found in the v0.4.0 docs.',
         limits:"<b style='color:var(--txt)'>Limits.</b> Being in the doc does not mean weighing in ranking: no weights are documented. The doc dates from 2024. Google confirmed the documents are authentic while urging caution in interpreting them. 'Reading' is a practitioner's interpretation, not proof. 'Measure' gives the closest public signal: an approximation.",
-        switch:'FR', of:' / ' }
+        switch:'FR', of:' / ', csv:'$ export --csv', csvok:'CSV downloaded' }
 };
 let LANG = (new URLSearchParams(location.search).get('lang') === 'en') ? 'en' : 'fr';
 try { if (!new URLSearchParams(location.search).get('lang') && localStorage.getItem('la_lang') === 'en') LANG = 'en'; } catch(e) {}
 const L = k => I18N[LANG][k];
 const S = () => LANG === 'en' ? '_en' : '';
 const state = { q: '', fam: null, usage: null };
+let ROWS = [];
 const A = DATA.attributs;
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
@@ -236,10 +239,22 @@ function render(){
   document.querySelectorAll('#usage .chip').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.u===state.usage)));
   const q = norm(state.q.trim());
   const rows = A.filter(a=>(!state.fam||a.famille===state.fam)&&(!state.usage||a.usage===state.usage)&&(!q||norm([a.id,a.module,a.doc,a.lecture,a.action,a.mesure,a.lecture_en,a.action_en,a.mesure_en,a.famille_label,a.famille_label_en].join(' ')).includes(q)));
+  ROWS = rows;
   const list=$('#list'); list.replaceChildren(...rows.map(card));
   if(!rows.length) list.append(el('div',{class:'empty',text:`$ grep "${state.q}" `+L('none')}));
   $('#count').textContent = `${rows.length} / ${A.length}`+L('attrs');
 }
+
+function csv(){
+  const s=S(), base=location.href.split('#')[0].split('?')[0];
+  const cols=['attribut','module','famille','usage','type','doc','lecture','action','mesure','url_doc','lien_atlas'];
+  const esc=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const lines=[cols.join(',')].concat(ROWS.map(a=>[a.attribut,a.module,LANG==='en'?a.famille_label_en:a.famille_label,a.usage,a.type,a.doc,a['lecture'+s],a['action'+s],a['mesure'+s],a.url,base+(LANG==='en'?'?lang=en':'')+'#'+a.id].map(esc).join(',')));
+  const blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
+  const u=URL.createObjectURL(blob), x=el('a',{href:u,download:'leak-atlas'+(state.fam?'-'+state.fam:'')+(LANG==='en'?'-en':'')+'.csv'});
+  document.body.append(x); x.click(); x.remove(); setTimeout(()=>URL.revokeObjectURL(u),1000); toast(L('csvok'));
+}
+$('#csv').onclick=csv;
 
 function myths(){
   $('#mythlist').replaceChildren(...DATA.mythes.map(m=>el('div',{class:'myth'},el('code',{text:m.nom}),el('div',{text:LANG==='en'?m.verdict_en:m.verdict}))));
@@ -250,7 +265,7 @@ document.addEventListener('keydown',e=>{ if(e.key==='/'&&document.activeElement!
 function texts(){
   document.documentElement.lang = LANG;
   $('#tagline').innerHTML = L('tagline'); $('#mythsub').textContent = L('mythsub'); $('#limits').innerHTML = L('limits');
-  $('#q').placeholder = L('ph'); $('#lang').textContent = (LANG==='en'?'🇫🇷 ':'🇬🇧 ')+L('switch');
+  $('#q').placeholder = L('ph'); $('#csv').textContent = L('csv'); $('#lang').textContent = (LANG==='en'?'🇫🇷 ':'🇬🇧 ')+L('switch');
 }
 function setLang(l){ LANG=l; try{localStorage.setItem('la_lang',l)}catch(e){}
   const u=new URL(location.href); if(l==='en')u.searchParams.set('lang','en'); else u.searchParams.delete('lang'); history.replaceState(null,'',u);
