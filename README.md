@@ -128,6 +128,7 @@ Une erreur, un attribut à ajouter, une meilleure lecture ? Ouvrez une issue ave
 
 ## Aller plus loin
 
+- [google-dit-vs-leak](https://github.com/blackcat-seo/google-dit-vs-leak) : ce que Google a dit publiquement, face à ce que la doc montre (clics, sandbox, autorité, Chrome).
 - [Série LEAK sur blackcatseo.ca](https://blackcatseo.ca/category/leaks/) : les analyses longues, famille par famille.
 - [Agence GEO Montréal](https://blackcatseo.ca/geo-montreal/) : comment ces signaux se traduisent pour la visibilité dans les IA.
 
