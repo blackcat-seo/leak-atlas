@@ -17,7 +17,7 @@ meta:
   source: GoogleApi.ContentWarehouse.V1
   version: 0.4.0
   base_url: https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.
-  verifie_le: '2026-12-01'
+  verifie_le: '2026-12-05'
 familles:
   autorite: Autorité du site
   liens: Liens et ancres
@@ -445,6 +445,37 @@ attributs:
   action_en: Noindex or merge thin content site-wide, after checking each page in Search Console.
   mesure: 'Crawler : pages indexables à faible contenu, croisées avec leurs impressions dans la Search Console.'
   mesure_en: 'Crawler: indexable thin pages, cross-checked with their Search Console impressions.'
+- id: KeywordStuffingScore
+  famille: demotions
+  module: PerDocData
+  type: integer
+  usage: nomme
+  doc: The keyword stuffing score is represented in 7 bits, going from 0 to 127.
+  lecture: 'Le bourrage de mots-clés a son propre score, stocké au niveau du document. La doc ne dit pas comment il
+    est utilisé.'
+  action: Relire les pages qui répètent le mot-clé dans chaque titre, ancre et paragraphe, et réécrire avec des
+    variantes et des entités.
+  lecture_en: 'Keyword stuffing has its own score, stored at document level. The doc does not say how it is used.'
+  action_en: Review pages that repeat the keyword in every heading, anchor and paragraph, and rewrite them with
+    variants and entities.
+  mesure: 'Crawler : densité du mot-clé principal et répétitions dans les balises title, H1 à H3 et ancres internes.'
+  mesure_en: 'Crawler: main keyword density and repetitions in title, H1 to H3 and internal anchors.'
+- id: GibberishScore
+  famille: demotions
+  module: PerDocData
+  type: integer
+  usage: nomme
+  doc: The gibberish score is represented in 7 bits, going from 0 to 127.
+  lecture: 'Le texte incohérent (contenu assemblé, spinné ou généré sans relecture) est noté page par page. La doc
+    ne décrit pas son usage.'
+  action: Repérer les pages produites en masse et les réécrire ou les retirer, après vérification de leurs
+    impressions dans la Search Console.
+  lecture_en: 'Incoherent text (stitched, spun or unreviewed generated content) is scored page by page. The doc does
+    not describe its use.'
+  action_en: Find mass-produced pages and rewrite or remove them, after checking their Search Console impressions.
+  mesure: 'Search Console : pages explorées mais non indexées, ou indexées sans impressions, sur les gabarits
+    générés en masse.'
+  mesure_en: 'Search Console: pages crawled but not indexed, or indexed with no impressions, on mass-generated templates.'
 - id: babyPandaV2Demotion
   famille: demotions
   module: CompressedQualitySignals
@@ -995,14 +1026,14 @@ mythes:
   verdict_en: Not in the v0.4.0 doc. Google Analytics bounce rate does not appear; click signals live in NavBoost
     (goodClicks, badClicks, lastLongestClicks).
 - nom: dwellTime
-  verdict: Absent. Le concept le plus proche documenté est lastLongestClicks.
-  verdict_en: Not there. The closest documented concept is lastLongestClicks.
+  verdict: Absent. Des compteurs dwells existent, mais seulement pour le Knowledge Panel, les WebAnswers et le
+    Local Universal (IndexingSignalAggregatorAgeWeightedCoverageData). Pour les pages web, le plus proche est
+    lastLongestClicks.
+  verdict_en: Not there. dwells counters exist, but only for the Knowledge Panel, WebAnswers and Local Universal
+    (IndexingSignalAggregatorAgeWeightedCoverageData). For web pages, the closest is lastLongestClicks.
 - nom: domainAuthority
   verdict: Absent sous ce nom. L'équivalent interne s'appelle siteAuthority et n'a rien à voir avec le DA de Moz.
   verdict_en: Not under this name. The internal equivalent is siteAuthority and has nothing to do with Moz DA.
 - nom: timeOnPage / sessionDuration
   verdict: Absents.
   verdict_en: Not there.
-- nom: keywordStuffingScore / gibberishScore
-  verdict: Absents sous ces noms, même si le bourrage de mots-clés reste traité ailleurs.
-  verdict_en: Not under these names, even if keyword stuffing is still handled elsewhere.
