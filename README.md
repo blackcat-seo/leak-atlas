@@ -3,12 +3,12 @@
 ```
    /\_/\     leak-atlas
   ( o.o )    GoogleApi.ContentWarehouse.V1 - v0.4.0
-   > ^ <     69 attributs vérifiés. Zéro valeur inventée.
+   > ^ <     71 attributs vérifiés. Zéro valeur inventée.
 ```
 
 **L'atlas du leak Google, lu par un praticien. En français.**
 
-[![Attributs](https://img.shields.io/badge/attributs-69-000000?style=flat-square)](ATLAS.md)
+[![Attributs](https://img.shields.io/badge/attributs-71-000000?style=flat-square)](ATLAS.md)
 [![Vérifié](https://img.shields.io/badge/v%C3%A9rifi%C3%A9-doc%20v0.4.0-000000?style=flat-square)](https://google-api-content-warehouse.hexdocs.pm/0.4.0/api-reference.html)
 [![Licence](https://img.shields.io/badge/licence-CC%20BY%204.0-000000?style=flat-square)](LICENSE)
 [![Lang](https://img.shields.io/badge/lang-FR%20%7C%20EN-000000?style=flat-square)](#english)
@@ -98,15 +98,14 @@ Les données sont aussi disponibles en JSON brut dans [`atlas/atlas.json`](atlas
 | Nom souvent cité | Réalité dans la doc v0.4.0 |
 |---|---|
 | `bounceRate` | Absent. Les clics passent par NavBoost (`goodClicks`, `badClicks`, `lastLongestClicks`). |
-| `dwellTime` | Absent. Le plus proche : `lastLongestClicks`. |
+| `dwellTime` | Absent. Des compteurs `dwells` existent, mais seulement pour le Knowledge Panel, les WebAnswers et le Local Universal. Pour les pages web, le plus proche est `lastLongestClicks`. |
 | `domainAuthority` | Absent sous ce nom. L'équivalent interne s'appelle `siteAuthority`. |
 | `timeOnPage`, `sessionDuration` | Absents. |
-| `keywordStuffingScore`, `gibberishScore` | Absents sous ces noms. |
 
 ## Méthode
 
 1. **Source unique** : la doc publique [GoogleApi.ContentWarehouse.V1 v0.4.0](https://google-api-content-warehouse.hexdocs.pm/0.4.0/api-reference.html). Les versions suivantes du paquet ont retiré les modèles internes.
-2. **Vérification** : chaque couple module / attribut est contrôlé sur la page du module. Un attribut introuvable n'entre pas dans l'atlas.
+2. **Vérification** : chaque couple module / attribut est contrôlé sur la page du module. Un attribut introuvable n'entre pas dans l'atlas. Depuis la v1.2.0, [`scripts/verify_source.py`](scripts/verify_source.py) refait ce contrôle automatiquement contre le code source publié du leak ([elixir-google-api, commit e7e99f57](https://github.com/googleapis/elixir-google-api/tree/e7e99f57fa01f56ea6cdb2e40fc2faa25c6351fb/clients/content_warehouse)) : module, champ, texte de la doc, et absence des noms classés comme mythes.
 3. **Deux niveaux** : 🟢 la doc décrit l'usage du champ, 🟡 le champ existe mais son usage n'est pas décrit.
 4. **Séparation stricte** : `doc` est la doc. `lecture` est notre interprétation. `action` est notre pratique. `mesure` est le signal public le plus proche (une approximation). `preuves` liste les sources externes quand il y en a.
 
@@ -147,7 +146,7 @@ Licence [CC BY 4.0](LICENSE) : réutilisation libre, y compris commerciale, avec
 
 **leak-atlas** is a verified, practitioner-grade map of the May 2024 Google Content Warehouse API documentation leak (v0.4.0), maintained by [BlackCatSEO](https://blackcatseo.ca/), a Montreal SEO / GEO agency.
 
-- 69 attributes across 11 families, each **checked against the original hexdocs module page**, fully translated: [ATLAS.en.md](ATLAS.en.md) and the [English explorer](https://blackcat-seo.github.io/leak-atlas/?lang=en).
+- 71 attributes across 11 families, each **checked against the original hexdocs module page**, fully translated: [ATLAS.en.md](ATLAS.en.md) and the [English explorer](https://blackcat-seo.github.io/leak-atlas/?lang=en).
 - Every entry separates what the **doc says** (`doc`), our **interpretation** (`lecture_en`), what we **do for clients** (`action_en`) and **how to measure it** with public tools (`mesure_en`).
 - A "not in the leak" table debunks frequently cited fields (`bounceRate`, `dwellTime`, `domainAuthority`...).
 - [Live explorer](https://blackcat-seo.github.io/leak-atlas/) with instant search and deep links, a [25-point audit checklist](CHECKLIST.md), machine-readable data in [`atlas/atlas.json`](atlas/atlas.json) and a small CLI in [`scripts/atlas.py`](scripts/atlas.py).

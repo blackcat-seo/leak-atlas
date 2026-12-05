@@ -1,5 +1,12 @@
 # Journal des versions
 
+## v1.2.0 - 2026-12-05
+
+- Correction : `KeywordStuffingScore` et `GibberishScore` existent bien dans `PerDocData` (avec une majuscule initiale). Ils étaient à tort classés parmi les noms absents du leak. Ils rejoignent l'atlas dans la famille « Qualité et démotions ». L'atlas passe à 71 attributs.
+- Mythe `dwellTime` précisé : des compteurs `dwells` existent, limités au Knowledge Panel, aux WebAnswers et au Local Universal.
+- Nouveau script [`scripts/verify_source.py`](scripts/verify_source.py) : contrôle chaque attribut et chaque mythe contre le code source publié du leak.
+- Explorateur : export CSV de la sélection en cours, en français ou en anglais ([#3](https://github.com/blackcat-seo/leak-atlas/issues/3)).
+
 ## v1.1.0 - 2026-12-01
 
 - Version anglaise complète : `lecture_en`, `action_en`, familles et mythes traduits, [ATLAS.en.md](ATLAS.en.md), bouton FR / EN dans l'[explorateur](https://blackcat-seo.github.io/leak-atlas/?lang=en) ([#1](https://github.com/blackcat-seo/leak-atlas/issues/1)).

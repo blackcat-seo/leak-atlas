@@ -4,7 +4,7 @@
 
 [Version française](ATLAS.md)
 
-`69` attributes, `11` families. Checked against the v0.4.0 docs on 2026-12-01.
+`71` attributes, `11` families. Checked against the v0.4.0 docs on 2026-12-05.
 
 Legend: 🟢 usage described in the doc - 🟡 field named, usage not described. **BlackCat reading** is an interpretation, not proof. **Measure** gives the closest public signal: an approximation.
 
@@ -13,7 +13,7 @@ Legend: 🟢 usage described in the doc - 🟡 field named, usage not described.
 - [Site authority](#autorite) - 6
 - [Links and anchors](#liens) - 11
 - [Clicks and NavBoost](#clics) - 9
-- [Quality and demotions](#demotions) - 10
+- [Quality and demotions](#demotions) - 12
 - [Content and effort](#contenu) - 9
 - [Topical focus and embeddings](#topique) - 4
 - [Age, dates and freshness](#temps) - 6
@@ -373,6 +373,30 @@ Module : [`CompressedQualitySignals`](https://google-api-content-warehouse.hexdo
 **In practice** - Noindex or merge thin content site-wide, after checking each page in Search Console.
 
 **Measure** - Crawler: indexable thin pages, cross-checked with their Search Console impressions.
+
+### 🟡 `KeywordStuffingScore`
+
+Module : [`PerDocData`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.PerDocData.html) - type `integer`
+
+> The keyword stuffing score is represented in 7 bits, going from 0 to 127.
+
+**BlackCat reading** - Keyword stuffing has its own score, stored at document level. The doc does not say how it is used.
+
+**In practice** - Review pages that repeat the keyword in every heading, anchor and paragraph, and rewrite them with variants and entities.
+
+**Measure** - Crawler: main keyword density and repetitions in title, H1 to H3 and internal anchors.
+
+### 🟡 `GibberishScore`
+
+Module : [`PerDocData`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.PerDocData.html) - type `integer`
+
+> The gibberish score is represented in 7 bits, going from 0 to 127.
+
+**BlackCat reading** - Incoherent text (stitched, spun or unreviewed generated content) is scored page by page. The doc does not describe its use.
+
+**In practice** - Find mass-produced pages and rewrite or remove them, after checking their Search Console impressions.
+
+**Measure** - Search Console: pages crawled but not indexed, or indexed with no impressions, on mass-generated templates.
 
 ### 🟢 `babyPandaV2Demotion`
 
@@ -911,7 +935,6 @@ Module : [`DocProperties`](https://google-api-content-warehouse.hexdocs.pm/0.4.0
 | Often-cited name | Verdict |
 |---|---|
 | `bounceRate` | Not in the v0.4.0 doc. Google Analytics bounce rate does not appear; click signals live in NavBoost (goodClicks, badClicks, lastLongestClicks). |
-| `dwellTime` | Not there. The closest documented concept is lastLongestClicks. |
+| `dwellTime` | Not there. dwells counters exist, but only for the Knowledge Panel, WebAnswers and Local Universal (IndexingSignalAggregatorAgeWeightedCoverageData). For web pages, the closest is lastLongestClicks. |
 | `domainAuthority` | Not under this name. The internal equivalent is siteAuthority and has nothing to do with Moz DA. |
 | `timeOnPage / sessionDuration` | Not there. |
-| `keywordStuffingScore / gibberishScore` | Not under these names, even if keyword stuffing is still handled elsewhere. |

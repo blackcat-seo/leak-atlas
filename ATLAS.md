@@ -4,7 +4,7 @@
 
 [English version](ATLAS.en.md)
 
-`69` attributs, `11` familles. Vérifié contre la doc v0.4.0 le 2026-12-01.
+`71` attributs, `11` familles. Vérifié contre la doc v0.4.0 le 2026-12-05.
 
 Légende : 🟢 usage décrit dans la doc - 🟡 champ nommé, usage non décrit. La ligne **Lecture BlackCat** est une interprétation, pas une preuve. **Mesurer** donne le signal public le plus proche : c'est une approximation.
 
@@ -13,7 +13,7 @@ Légende : 🟢 usage décrit dans la doc - 🟡 champ nommé, usage non décrit
 - [Autorité du site](#autorite) - 6
 - [Liens et ancres](#liens) - 11
 - [Clics et NavBoost](#clics) - 9
-- [Qualité et démotions](#demotions) - 10
+- [Qualité et démotions](#demotions) - 12
 - [Contenu et effort](#contenu) - 9
 - [Focus thématique et embeddings](#topique) - 4
 - [Âge, dates et fraîcheur](#temps) - 6
@@ -373,6 +373,30 @@ Module : [`CompressedQualitySignals`](https://google-api-content-warehouse.hexdo
 **En mandat** - Désindexer ou fusionner le contenu mince à l'échelle du site, après vérification GSC page par page.
 
 **Mesurer** - Crawler : pages indexables à faible contenu, croisées avec leurs impressions dans la Search Console.
+
+### 🟡 `KeywordStuffingScore`
+
+Module : [`PerDocData`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.PerDocData.html) - type `integer`
+
+> The keyword stuffing score is represented in 7 bits, going from 0 to 127.
+
+**Lecture BlackCat** - Le bourrage de mots-clés a son propre score, stocké au niveau du document. La doc ne dit pas comment il est utilisé.
+
+**En mandat** - Relire les pages qui répètent le mot-clé dans chaque titre, ancre et paragraphe, et réécrire avec des variantes et des entités.
+
+**Mesurer** - Crawler : densité du mot-clé principal et répétitions dans les balises title, H1 à H3 et ancres internes.
+
+### 🟡 `GibberishScore`
+
+Module : [`PerDocData`](https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.PerDocData.html) - type `integer`
+
+> The gibberish score is represented in 7 bits, going from 0 to 127.
+
+**Lecture BlackCat** - Le texte incohérent (contenu assemblé, spinné ou généré sans relecture) est noté page par page. La doc ne décrit pas son usage.
+
+**En mandat** - Repérer les pages produites en masse et les réécrire ou les retirer, après vérification de leurs impressions dans la Search Console.
+
+**Mesurer** - Search Console : pages explorées mais non indexées, ou indexées sans impressions, sur les gabarits générés en masse.
 
 ### 🟢 `babyPandaV2Demotion`
 
@@ -911,7 +935,6 @@ Module : [`DocProperties`](https://google-api-content-warehouse.hexdocs.pm/0.4.0
 | Nom souvent cité | Verdict |
 |---|---|
 | `bounceRate` | Absent de la doc v0.4.0. Le taux de rebond GA n'apparaît pas ; les signaux de clics sont dans NavBoost (goodClicks, badClicks, lastLongestClicks). |
-| `dwellTime` | Absent. Le concept le plus proche documenté est lastLongestClicks. |
+| `dwellTime` | Absent. Des compteurs dwells existent, mais seulement pour le Knowledge Panel, les WebAnswers et le Local Universal (IndexingSignalAggregatorAgeWeightedCoverageData). Pour les pages web, le plus proche est lastLongestClicks. |
 | `domainAuthority` | Absent sous ce nom. L'équivalent interne s'appelle siteAuthority et n'a rien à voir avec le DA de Moz. |
 | `timeOnPage / sessionDuration` | Absents. |
-| `keywordStuffingScore / gibberishScore` | Absents sous ces noms, même si le bourrage de mots-clés reste traité ailleurs. |
