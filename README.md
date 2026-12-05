@@ -122,6 +122,10 @@ Contexte général : [2024 Google Search documentation leak (Wikipédia)](https:
 
 Une erreur, un attribut à ajouter, une meilleure lecture ? Ouvrez une issue avec le **nom exact du module** et le **lien hexdocs**. Pas de lien, pas de merge.
 
+- Pour commencer : les [bons premiers tickets](https://github.com/blackcat-seo/leak-atlas/issues?q=is%3Aopen+label%3A%22good+first+issue%22), chacun avec l'attribut, son module et la citation de la doc.
+- Pour orienter la suite : le [vote sur la prochaine famille à approfondir](https://github.com/blackcat-seo/leak-atlas/discussions/10).
+- New contributors welcome: see the [good first issues](https://github.com/blackcat-seo/leak-atlas/issues?q=is%3Aopen+label%3A%22good+first+issue%22) (FR and EN instructions).
+
 ## Aller plus loin
 
 - [Série LEAK sur blackcatseo.ca](https://blackcatseo.ca/category/leaks/) : les analyses longues, famille par famille.
